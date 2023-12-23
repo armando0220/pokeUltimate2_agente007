@@ -1,0 +1,50 @@
+import express, { json } from 'express';
+import gameRouter from './routes/gameRoutes.js';
+import cors from 'cors';
+
+import http from 'http';
+import { Server as SocketIOServer } from 'socket.io';
+
+import { init as initSocketIo } from './socketIo.js';
+
+
+
+const app = express();
+const server = http.createServer(app);
+const io = new SocketIOServer(server, {
+    cors: {
+        origin: ['http://localhost:3000', 'http://192.168.0.35:3000'], // Permite conexiones WebSocket desde estos orígenes
+        methods: ['GET', 'POST'],
+        credentials: true
+    }
+});
+
+initSocketIo(io); // Aquí inicializas Socket.io con la instancia 'io'
+
+// Habilita CORS para todas las solicitudes
+app.use(cors({
+    origin: ['http://localhost:3000', 'http://192.168.0.35:3000'], // Permite solicitudes desde estos orígenes
+    methods: ['GET', 'POST'],
+    credentials: true // Si necesitas enviar cookies o headers de autorización
+}));
+
+// Middleware para parsear JSON
+app.use(express.json());
+
+// Usar las rutas del juego
+app.use(gameRouter);
+
+
+io.on('connection', (socket) => {
+    console.log('Un usuario se ha conectado');
+
+    socket.on('disconnect', () => {
+        console.log('Un usuario se ha desconectado');
+    });
+
+    // Otros manejadores de eventos...
+});
+
+
+const PORT = 3001;  // Asegúrate de usar un puerto que no entre en conflicto con tu frontend
+server.listen(PORT, () => console.log(`Server running on port ${PORT}`));

@@ -1,0 +1,101 @@
+
+import React, { useState ,useEffect} from 'react';
+import Game from './components/Game.js';
+import Player from './components/Player.js';
+import { io } from 'socket.io-client';
+
+
+function App() {
+  const [game, setGame] = useState(null);
+  const [isGameStarted, setIsGameStarted] = useState(false);
+
+  useEffect(() => {
+    // Establecer la conexión con el servidor de Socket.io
+    const socket = io('http://192.168.0.35:3001');
+
+    // Escuchar el evento 'gameUpdated'
+    socket.on('gameUpdated', (updatedGameData) => {
+        setGame(updatedGameData);
+        setIsGameStarted(true); // Asumiendo que quieres empezar el juego cuando recibes datos
+    });
+
+    // Limpieza al desmontar el componente
+    return () => {
+        socket.off('gameUpdated');
+        socket.disconnect();
+    };
+}, []);
+
+  const startGame = async () => {
+    try {
+      const response = await fetch('http://192.168.0.35:3001/start-game', {
+          method: 'POST',
+          headers: {
+              'Content-Type': 'application/json',
+          },
+      });
+      const data = await response.json();
+      setGame(data);
+      setIsGameStarted(true);
+  } catch (error) {
+      console.error('Error al iniciar el juego:', error);
+  }
+      
+  };
+
+  const nextTurn = async () => {
+    try {
+        const response = await fetch('http://192.168.0.35:3001/next-turn', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error en la respuesta del servidor: ${response.status}`);
+        }
+
+        // Procesar la respuesta si es necesario
+    } catch (error) {
+        console.error('Error al avanzar al siguiente jugador:', error);
+    }
+};
+
+const addPokemonToPlayer = async (playerId, pokemonId) => {
+    try {
+        const response = await fetch('http://192.168.0.35:3001/add-pokemon', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ playerId, pokemonId }),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar Pokémon:', error);
+    }
+};
+
+
+
+  
+  return (
+    <div className="App">
+  
+            {!isGameStarted ? (
+                <Game onStartGame={startGame} />
+            ) : (
+                <Player currentPlayer={game.players[game.currentTurn]} onNextTurn={nextTurn} onAddPokemon={addPokemonToPlayer}/>
+            )}
+        </div>
+  );
+}
+
+export default App;
