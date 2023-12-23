@@ -5,6 +5,7 @@ import Player from './components/Player.js';
 import AllPlayers from './components/AllPlayers.js';
 import { io } from 'socket.io-client';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import "./styles/app.scss";
 
 
 function App() {

@@ -1,0 +1,79 @@
+.pokemon{
+    margin-top: 5rem;
+    height: 60vh;
+    width: 17%;
+    border-color: palevioletred;
+    border-style: solid;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items:center;
+    background-color:rgba(0, 0, 0, 0.9);
+}
+
+.img_pokemon{
+    height: 25vh;
+    width:10vw;
+    background-size: contain;
+    background-repeat: no-repeat;   
+    background-position: center;
+    margin-top: 4rem;
+    margin-bottom: 1rem;
+}
+
+
+
+.name_pokemon{
+    color: rgb(162, 112, 216);
+    font-size: 2rem;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+.type_pokemon{
+    color: rgb(162, 112, 216);
+    font-size: 1.5rem;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.delete_pokemon{
+    background-image: url("../images/delete.png");
+    width: 2vw;
+    height: 5vh;
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-top: 5rem;
+    display: block;
+    display: flex;
+    align-self: flex-end;
+}
+.delete_pokemon:hover{
+cursor: pointer;
+transform: scale(1.5);
+}
+
+.types_div{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    color: aliceblue;
+    width: 90%;
+}
+
+.level_total{
+    display: flex;
+    color: rgb(134, 36, 167);
+    font-size: 1.5rem;
+    font-family: 'Times New Roman';
+    margin-top: 0rem;
+    margin-bottom: 1rem;
+}
+.level_extra{
+    margin-left: 1rem;
+}
+
+
+
+
