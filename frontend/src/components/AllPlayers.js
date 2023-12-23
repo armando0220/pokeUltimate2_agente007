@@ -1,13 +1,21 @@
 import React, { useState, useEffect } from 'react';
+import { io } from 'socket.io-client';
 
 const AllPlayers = () => {
     const [players, setPlayers] = useState([]);
 
     useEffect(() => {
-        fetch('/ruta-para-obtener-jugadores')
-            .then(response => response.json())
-            .then(data => setPlayers(data))
-            .catch(error => console.error('Error:', error));
+        const socket = io('http://192.168.0.35:3001');
+    
+        socket.on('gameUpdated', updatedGame => {
+            setPlayers(updatedGame.players);
+        });
+    
+        // No olvides limpiar al desmontar el componente
+        return () => {
+            socket.off('gameUpdated');
+            socket.disconnect();
+        };
     }, []);
 
     return (
@@ -16,7 +24,13 @@ const AllPlayers = () => {
             {players.map(player => (
                 <div key={player.id}>
                     <h2>{player.name}</h2>
-                    {/* Mostrar detalles del jugador, como sus Pokémon */}
+                    <ul>
+                        {player.pokemons && player.pokemons.map(pokemon => (
+                            <li key={pokemon.id}>
+                                {pokemon.name} - Tipo: {pokemon.type} - Nivel: {pokemon.level}
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             ))}
         </div>

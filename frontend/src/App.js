@@ -2,11 +2,13 @@
 import React, { useState ,useEffect} from 'react';
 import Game from './components/Game.js';
 import Player from './components/Player.js';
+import AllPlayers from './components/AllPlayers.js';
 import { io } from 'socket.io-client';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 
 
 function App() {
-  const [game, setGame] = useState(null);
+  const [game, setGame] = useState({ players: [], currentTurn: 0 });
   const [isGameStarted, setIsGameStarted] = useState(false);
 
   useEffect(() => {
@@ -86,16 +88,15 @@ const addPokemonToPlayer = async (playerId, pokemonId) => {
 
 
   
-  return (
-    <div className="App">
-  
-            {!isGameStarted ? (
-                <Game onStartGame={startGame} />
-            ) : (
-                <Player currentPlayer={game.players[game.currentTurn]} onNextTurn={nextTurn} onAddPokemon={addPokemonToPlayer}/>
-            )}
-        </div>
-  );
-}
+return (
+    <Router>
+        <Routes>
+            <Route path="/" element={<Game onStartGame={startGame} isGameStarted={isGameStarted} />} />
+            <Route path="/game" element={<Player currentPlayer={game.players[game.currentTurn]} onNextTurn={nextTurn} onAddPokemon={addPokemonToPlayer}/>} />
+            <Route path="/players" element={<AllPlayers />} />
+        </Routes>
+    </Router>
+);
+                }
 
 export default App;
