@@ -1,0 +1,20 @@
+.img_pokemon_listed{
+    height: 10vh;
+    width: 11vw;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.PokemonListed{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content:center;
+
+}
+
+.level_pokekon_listed{
+    color: beige;
+    font-size:2rem;
+}

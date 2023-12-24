@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { io } from 'socket.io-client';
+import PlayerListed from './PlayerListed';
 
 const AllPlayers = () => {
     const [players, setPlayers] = useState([]);
+    const totalPLayers = players.length;
 
     useEffect(() => {
         const socket = io('http://192.168.0.35:3001');
@@ -19,19 +21,13 @@ const AllPlayers = () => {
     }, []);
 
     return (
-        <div>
-            <h1>Jugadores</h1>
+        <div className='AllPlayers_class'>
+         
             {players.map(player => (
-                <div key={player.id}>
-                    <h2>{player.name}</h2>
-                    <ul>
-                        {player.pokemons && player.pokemons.map(pokemon => (
-                            <li key={pokemon.id}>
-                                {pokemon.name} - Tipo: {pokemon.type} - Nivel: {pokemon.level}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+        
+            <PlayerListed key={player.id} player={player} totalPLayers={totalPLayers}/>
+                    
+            
             ))}
         </div>
     );

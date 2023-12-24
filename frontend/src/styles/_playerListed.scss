@@ -1,0 +1,69 @@
+.PlayerListedClass{
+    display: flex;
+    align-items: center;
+    background-color: rgb(0, 0, 0, 0.507);
+    position: relative;
+    height: 20;
+}
+
+.PlayerListedClass::after {
+    content: '';
+    position: absolute;
+    left: 10%;
+    bottom: 0;
+    width: 80%; /* Ancho de la línea */
+    height: 2px; /* Altura de la línea */
+    background-color: #5374CB; /* Color de la línea */
+  }
+
+.isMyturn{
+    width: 3%;
+
+  }
+.Titles{
+    display: flex;
+    width: 15vw;
+    align-items: center;
+   
+}
+.NamesAndPosition{
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+}
+.AllPokemons{
+    display: flex;
+    width: 70% ;
+    align-items: center;
+}
+
+.PlayerPosition{
+    color: #9A3B3B;
+    font-size: 3rem;
+}
+.PlayerName{
+    color: #5374CB;
+    font-size: 3rem;
+}
+.PlayerPoints{
+    color: #5374CB;
+    font-size: 1.5rem;
+    align-self: flex-end
+}
+.CoinsAndTime{
+    width: 10% ;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.PlayerCoins{
+    color: #E2CE18;
+    font-size: 2rem;
+}
+.PlayerTime{
+    color: #5374CB;
+    font-size: 1.5rem;
+}

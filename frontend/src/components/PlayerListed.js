@@ -1,0 +1,44 @@
+import PokemonListed from "./PokemonListed";
+const PlayerListed = ({player, totalPLayers}) => {
+    const badges = [player.badge1, player.badge2, player.badge3, player.badge4 , player.badge5 , player.badge6,player.badge7,player.badge8];
+
+    const playerHeight = 100 / totalPLayers;
+
+    const playerStyle = {
+        height: `${playerHeight}vh`
+    };
+
+
+    return (
+        <div className="PlayerListedClass" style={playerStyle} >
+            <div className="isMyturn"></div>
+            <div className="Titles">
+                <div className="NamesAndPosition">
+                    <div className="PlayerPosition">1.</div>
+                    <div className="PlayerName">{player.name}</div>
+                    <div className="PlayerPoints">{player.points} points</div>
+                </div>
+            
+                <div className="PlayerBadges">
+                        {badges.map((badge, index) =>
+                        badge && <div key={player.name+"bagde"+index} className={`PlayerBagde${index + 1}`}> badge{index + 1}</div>
+                            )}
+                </div>
+              
+
+            </div>
+            <div className="AllPokemons"> 
+                    {player.pokemons && player.pokemons.map((pokemon, index) => (
+                       <PokemonListed key = {player.name + pokemon.id} pokemon={pokemon} index={index} />
+                ))}
+            </div>
+            <div className="CoinsAndTime">
+                <div className="PlayerCoins">${player.coins}</div>
+                <div className="PlayerTime">1 hrs: 20:min</div>
+            </div>
+           
+        </div>
+    );
+};
+
+export default PlayerListed;
