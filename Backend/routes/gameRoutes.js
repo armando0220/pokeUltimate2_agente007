@@ -1,18 +1,22 @@
 import { Router } from 'express';
 const router = Router();
 import { nextTurn,startGame} from '../controllers/gameController.js';
-import { addPokemonToPlayer } from '../controllers/playerController.js';
+import { addPokemonToPlayer, removePokemonToPlayer, addCoins,removeCoins,badgeWon,addPoints,changePosition } from '../controllers/playerController.js';
 
 // Ruta para crear un nuevo juego
 //router.post('/game', createGame);
 router.post('/next-turn', nextTurn);
 router.post('/start-game', startGame);
 router.post('/add-pokemon', addPokemonToPlayer);
+router.post('/remove-pokemon', removePokemonToPlayer);
+router.post('/add-coins', addCoins);
+router.post('/remove-coins', removeCoins);
+router.post('/badge-won', badgeWon);
+router.post('/add-points', addPoints);
+router.post('/change-position', changePosition);
 
 
-// Puedes añadir más rutas para otras acciones relacionadas con el juego
-// router.get('/game/:id', gameController.getGame);
-// router.put('/game/:id', gameController.updateGame);
-// ...etc.
+
+
 
 export default router;

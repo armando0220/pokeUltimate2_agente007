@@ -1,7 +1,8 @@
-import React from 'react';
+
 import Types from './Types';
 
-const Pokemon = ({  id,name,level,extra,type1,type2,pokedex , onDelete}) => {
+const Pokemon = ({  id,name,level,extra,type1,type2,pokedex , onDelete , currentPlayer}) => {
+   
     const img_id = `img_${id}`;
     const level_id = `level_${id}`;
     const name_id = `name_${id}`;
@@ -23,6 +24,10 @@ const Pokemon = ({  id,name,level,extra,type1,type2,pokedex , onDelete}) => {
         type2_true=true;
     }
 
+    const handleDeletePokemon = () => {
+        onDelete(currentPlayer.id, id);
+        // Limpia el campo de entrada después de agregar
+    };
     return (
         <div className="pokemon" id={box_id} >
             <div className= "img_pokemon" id={img_id} style={{ backgroundImage: `url(${imageUrl})`}}> </div>
@@ -35,7 +40,7 @@ const Pokemon = ({  id,name,level,extra,type1,type2,pokedex , onDelete}) => {
             <Types Type={type1}  Clase={type1_class} type_id={type_id1}/>
             { type2_true === true && <Types Type={type2}  Clase={type2_class} type_id={type_id2}/>}
             </div>
-            <div className="delete_pokemon" id={delete_id} onClick={onDelete} > </div>
+            <div className="delete_pokemon" id={delete_id} onClick={handleDeletePokemon} > </div>
         </div>
     )
 };

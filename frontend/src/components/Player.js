@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Pokemon from './Pokemon';
 import AddPokemon from './AddPokemon';
 
-const Player = ({ currentPlayer, onNextTurn, onAddPokemon }) => {
+const Player = ({ currentPlayer, onNextTurn, onAddPokemon, onDeletePokemon }) => {
    
 
     
@@ -27,7 +27,8 @@ const Player = ({ currentPlayer, onNextTurn, onAddPokemon }) => {
                          type1={pokemon.type1}
                          type2={pokemon.type2}  
                          pokedex={pokemon.pokedex}
-                     
+                         onDelete={onDeletePokemon}
+                         currentPlayer={currentPlayer} 
                         
                          />
                        

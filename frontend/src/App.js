@@ -86,6 +86,27 @@ const addPokemonToPlayer = async (playerId, pokemonId) => {
     }
 };
 
+const removePokemonToPlayer = async (playerId, pokemonId) => {
+    try {
+        const response = await fetch('http://192.168.0.35:3001/remove-pokemon', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ playerId, pokemonId }),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar Pokémon:', error);
+    }
+};
+
 
 
   
@@ -93,7 +114,7 @@ return (
     <Router>
         <Routes>
             <Route path="/" element={<Game onStartGame={startGame} isGameStarted={isGameStarted} />} />
-            <Route path="/game" element={<Player currentPlayer={game.players[game.currentTurn]} onNextTurn={nextTurn} onAddPokemon={addPokemonToPlayer}/>} />
+            <Route path="/game" element={<Player currentPlayer={game.players[game.currentTurn]} onNextTurn={nextTurn} onAddPokemon={addPokemonToPlayer} onDeletePokemon={removePokemonToPlayer}/>} />
             <Route path="/players" element={<AllPlayers />} />
         </Routes>
     </Router>

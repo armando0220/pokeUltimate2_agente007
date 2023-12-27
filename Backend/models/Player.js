@@ -114,8 +114,11 @@ class Player {
         }
     }
 
+    newPosition(position){
+        this.position = position;
+    }
 
-    // Otros métodos...
+
 }
 
 export default Player;
