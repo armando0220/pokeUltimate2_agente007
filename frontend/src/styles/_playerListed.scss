@@ -17,24 +17,34 @@
   }
 
 .isMyturn{
-    width: 3%;
+ 
 
   }
 .Titles{
+    margin-left: 1vw;;
     display: flex;
-    width: 15vw;
+    flex-direction: column;
+    width: 22vw;
     align-items: center;
+    justify-content: center;
    
 }
 .NamesAndPosition{
     display: flex;
-    justify-content: space-between;
+    justify-content: left;
     gap: 1rem;
     align-items: center;
+    width: 22vw;
+    margin-bottom: 1rem;
 }
+.PlayerBadges{
+    display: flex;
+    width: 22vw;
+}
+
 .AllPokemons{
     display: flex;
-    width: 70% ;
+    width: 70vw ;
     align-items: center;
 }
 
@@ -67,3 +77,57 @@
     color: #5374CB;
     font-size: 1.5rem;
 }
+
+
+#badge1Won{
+    background-image: url("../images/badges/badge1.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 4vh;
+    width: 2vw;}    
+
+
+#badge2Won{
+    background-image: url("../images/badges/badge2.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 4vh;
+    width: 2vw;}
+#badge3Won{
+    background-image: url("../images/badges/badge3.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 4vh;
+    width: 2vw;}
+#badge4Won{
+    background-image: url("../images/badges/badge4.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 4vh;
+    width: 2vw;}
+#badge5Won{
+    background-image: url("../images/badges/badge5.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 4vh;
+    width: 2vw;}
+#badge6Won{
+    background-image: url("../images/badges/badge6.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 4vh;
+    width: 2vw;}
+#badge7Won{
+    background-image: url("../images/badges/badge7.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 4vh;
+    width: 2vw;}
+#badge8Won{
+    background-image: url("../images/badges/badge8.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 4vh;
+    width: 2vw;}
+
+  

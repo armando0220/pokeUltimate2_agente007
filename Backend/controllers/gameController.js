@@ -26,6 +26,8 @@ export const nextTurn = async (req, res) => {
     try {
         const game = getGame();
         game.nextTurn();
+        game.calculatePoints(); 
+        game.updatePlayerPositions(); 
 
         updateGameAndNotify(); // Asegúrate de que esta función envíe una respuesta
 

@@ -14,14 +14,14 @@ const PlayerListed = ({player, totalPLayers}) => {
             <div className="isMyturn"></div>
             <div className="Titles">
                 <div className="NamesAndPosition">
-                    <div className="PlayerPosition">1.</div>
+                    <div className="PlayerPosition">{player.position}.</div>
                     <div className="PlayerName">{player.name}</div>
                     <div className="PlayerPoints">{player.points} points</div>
                 </div>
             
                 <div className="PlayerBadges">
                         {badges.map((badge, index) =>
-                        badge && <div key={player.name+"bagde"+index} className={`PlayerBagde${index + 1}`}> badge{index + 1}</div>
+                        badge && <div key={player.name+"bagde"+index} className={`PlayerBagde${index + 1}`} id={`badge${index+1}Won`}> </div>
                             )}
                 </div>
               

@@ -10,6 +10,7 @@ class Pokemons {
         this.attack2 = attack2;
         this.attack3 = {};
         this.extra = 0;
+        this.totalLevel = level;
         this.attacth = "None";
         this.state = "Normal";
         this.evolution = evolution;
@@ -28,12 +29,23 @@ class Pokemons {
     addAttach(itemAttached) {
         this.attach = itemAttached;
     }
-    addExtra(extra){
-        this.extra += extra;
+    addExtra(){
+        if(this.extra > 5){
+            this.extra =0
+            this.totalLevel = this.level +this.extra;
+        }
+        else{ 
+            this.extra += 1;
+            this.totalLevel = this.level +this.extra;
+        }
     }
     changeState(state){
         this.state = state;
     }
+
+    
+
+
 
 
     // Otros métodos...

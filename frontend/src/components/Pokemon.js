@@ -1,7 +1,7 @@
 
 import Types from './Types';
 
-const Pokemon = ({  id,name,level,extra,type1,type2,pokedex , onDelete , currentPlayer}) => {
+const Pokemon = ({  id,name,level,extra,type1,type2,pokedex , onDelete , currentPlayer , onIncreaseLevel}) => {
    
     const img_id = `img_${id}`;
     const level_id = `level_${id}`;
@@ -28,11 +28,17 @@ const Pokemon = ({  id,name,level,extra,type1,type2,pokedex , onDelete , current
         onDelete(currentPlayer.id, id);
         // Limpia el campo de entrada después de agregar
     };
+
+    const handleIncreaseLevel = () => {
+        console.log ('Player ID: ' + currentPlayer.id);
+        console.log ('pokemon ID :' + id);
+        onIncreaseLevel(currentPlayer.id,id)
+    }
     return (
         <div className="pokemon" id={box_id} >
             <div className= "img_pokemon" id={img_id} style={{ backgroundImage: `url(${imageUrl})`}}> </div>
-            <div className= "level_total" id={level_id}> 
-            <h1 className="level_pokemon">{level} </h1>
+            <div className= "level_total" id={level_id} onClick={handleIncreaseLevel}> 
+            <h1 className="level_pokemon" > {level}</h1>
             {extra > 0 && <h1 className="level_extra"> + {extra} </h1>}
             </div>
             <h1 className="name_pokemon" id={name_id}> {name}</h1>
