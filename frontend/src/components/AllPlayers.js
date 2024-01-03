@@ -6,6 +6,7 @@ const AllPlayers = () => {
     const [players, setPlayers] = useState([]);
     const totalPLayers = players.length;
 
+    let playersOrdered = [...players].sort((a, b) => a.position - b.position);
     useEffect(() => {
         const socket = io('http://192.168.0.35:3001');
     
@@ -23,7 +24,7 @@ const AllPlayers = () => {
     return (
         <div className='AllPlayers_class'>
          
-            {players.map(player => (
+            {playersOrdered.map(player => (
         
             <PlayerListed key={player.id} player={player} totalPLayers={totalPLayers}/>
                     

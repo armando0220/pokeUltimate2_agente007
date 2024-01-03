@@ -77,6 +77,7 @@ const addPokemonToPlayer = async (playerId, pokemonId) => {
 
         if (response.ok) {
             const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
             // Actualiza el estado del juego con el jugador actualizado
         } else {
             console.error('Error en la respuesta del servidor:', response.status);
@@ -98,6 +99,7 @@ const removePokemonToPlayer = async (playerId, pokemonId) => {
 
         if (response.ok) {
             const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
             // Actualiza el estado del juego con el jugador actualizado
         } else {
             console.error('Error en la respuesta del servidor:', response.status);
@@ -107,6 +109,98 @@ const removePokemonToPlayer = async (playerId, pokemonId) => {
     }
 };
 
+const updateCoins = async (playerId, coins) => {
+    try {
+        const response = await fetch('http://192.168.0.35:3001/update-coins', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ playerId, coins }),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar monedas:', error);
+    }
+};
+
+
+
+const increaseLevel = async (playerId ,pokemonId) => {
+    try {
+        const response = await fetch('http://192.168.0.35:3001/increase-level', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ playerId, pokemonId}),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar monedas:', error);
+    }
+};
+
+
+const badgeWon = async (playerId ,numBadge) => {
+    try {
+        const response = await fetch('http://192.168.0.35:3001/badge-won', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ playerId, numBadge}),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar monedas:', error);
+    }
+};
+
+const badgeLost = async (playerId ,numBadge) => {
+    try {
+        const response = await fetch('http://192.168.0.35:3001/badge-lost', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ playerId, numBadge}),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar monedas:', error);
+    }
+};
+
+
 
 
   
@@ -114,7 +208,7 @@ return (
     <Router>
         <Routes>
             <Route path="/" element={<Game onStartGame={startGame} isGameStarted={isGameStarted} />} />
-            <Route path="/game" element={<Player currentPlayer={game.players[game.currentTurn]} onNextTurn={nextTurn} onAddPokemon={addPokemonToPlayer} onDeletePokemon={removePokemonToPlayer}/>} />
+            <Route path="/game" element={<Player currentPlayer={game.players[game.currentTurn]} onNextTurn={nextTurn} onAddPokemon={addPokemonToPlayer} onDeletePokemon={removePokemonToPlayer} onUpdateCoins={updateCoins} increaseLevel={increaseLevel} badgeWon={badgeWon} badgeLost={badgeLost}/>} />
             <Route path="/players" element={<AllPlayers />} />
         </Routes>
     </Router>

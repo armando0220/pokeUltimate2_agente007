@@ -6,7 +6,7 @@ const PokemonListed = ({pokemon, index}) => {
     return (
         <div className="PokemonListed" >
                 <div className= "img_pokemon_listed" style={{ backgroundImage: `url(${imageUrl})`}}> </div>
-                <div className="level_pokekon_listed">{pokemon.level}</div>
+                <div className="level_pokekon_listed">{pokemon.totalLevel}</div>
       
         </div>
     );

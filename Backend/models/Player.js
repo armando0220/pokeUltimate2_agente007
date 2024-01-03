@@ -5,7 +5,7 @@ class Player {
         this.name = name;
         this.turn = turn;
         this.pokemons = [];
-        this.coins = 0;
+        this.coins = 3;
         this.myTurn = false;
         this.badge1 = false;
         this.badge2 = false;
@@ -43,50 +43,30 @@ class Player {
         this.pokemons = this.pokemons.filter(pokemon => pokemon.id !== pokemonId);
     }
 
-    addCoins(coins) {
-        this.coins += coins;
+    updateNewCoins(newCoins) {
+        this.coins = Math.floor(newCoins);
     }
-    removeCoins(coins) {
-        this.coins -= coins;
-    }
+    
     addPoints(points) {
         this.points += points;
     }
-    winBadge(badge){
-        if(badge === 1){
-            this.badge1 = true;
-            this.addPoints(10);
-            this.addCoins(5);}
-        if(badge === 2){
-            this.badge2 = true;
-            this.addPoints(20);
-            this.addCoins(5);}
-        if(badge === 3){
-            this.badge3 = true;
-            this.addPoints(30);
-            this.addCoins(5);}
-        if(badge === 4){
-            this.badge4 = true;
-            this.addPoints(40);
-            this.addCoins(5);}
-        if(badge === 5){
-            this.badge5 = true;
-            this.addPoints(50);
-            this.addCoins(5);}
-        if(badge === 6){
-            this.badge6 = true;
-            this.addPoints(60);
-            this.addCoins(5);}
-        if(badge === 7){
-            this.badge7 = true;
-            this.addPoints(70);
-            this.addCoins(5);}
-        if(badge === 8){
-            this.badge8 = true;
-            this.addPoints(80);
-            this.addCoins(5);}
+
+    BadgeWon(numBadge) {
+        const badgeKey = `badge${numBadge}`;
+        const coinsToAdjust = 5;
+            this[badgeKey] = true;
+            this.coins += coinsToAdjust;
+        
     }
-    
+
+    BadgeLost(numBadge) {
+        const badgeKey = `badge${numBadge}`;
+        const coinsToAdjust = 5;
+        this[badgeKey] = false;
+        this.coins -= coinsToAdjust;
+       
+    }
+
     battleFrontier (color, win){
         if (color === 'pink'){
             this.frontierPink = true;
@@ -116,6 +96,16 @@ class Player {
 
     newPosition(position){
         this.position = position;
+    }
+
+    increasePokemonLevel(idPokemon){
+        const pokemon = this.pokemons.find(pkmn => pkmn.id === idPokemon);
+        if (!pokemon) {
+            console.log('Pokémon no encontrado');
+            return;
+        }
+        pokemon.addExtra();
+
     }
 
 

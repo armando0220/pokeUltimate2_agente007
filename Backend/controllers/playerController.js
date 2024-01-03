@@ -89,7 +89,7 @@ export const removePokemonToPlayer = async (req, res) => {
     }
 };
 
-export const addCoins = async (req, res) => {
+export const updateCoins = async (req, res) => {
     console.log('Add Coins started');
     try {
         const { playerId, coins } = req.body;
@@ -98,7 +98,7 @@ export const addCoins = async (req, res) => {
         if (!player) {
             return res.status(404).json({ message: 'Jugador no encontrado' });
         }
-        player.addCoins(coins); 
+        player.updateNewCoins(coins); 
         console.log(player.name + ' total de coins:' + player.coins);
         updateGameAndNotify();
         // Aquí, lógica para actualizar el jugador en la base de datos con el nuevo Pokémon
@@ -109,41 +109,44 @@ export const addCoins = async (req, res) => {
     }
 };
 
-export const removeCoins = async (req, res) => {
-    console.log('Add Coins started');
+
+
+export const badgeWon  = async (req, res) => {
+    console.log('badge Won started');
     try {
-        const { playerId, coins } = req.body;
+        const { playerId, numBadge } = req.body;
         const player = getPlayerById(playerId);
-        console.log('player:' + player);
+        console.log('player:' + player.name);
+        console.log('badge:' + numBadge);
         if (!player) {
             return res.status(404).json({ message: 'Jugador no encontrado' });
         }
-        player.removeCoins(coins); 
-        console.log(player.name + ' total de coins:' + player.coins);
+        player.BadgeWon(numBadge); 
+        console.log(player.name + ' badge WON: ' + numBadge);
         updateGameAndNotify();
         // Aquí, lógica para actualizar el jugador en la base de datos con el nuevo Pokémon
 
-        res.status(200).json({ message: 'Coins removeed successfully', player });
+        res.status(200).json({ message: 'Badge added successfully', player });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
 };
 
-export const badgeWon  = async (req, res) => {
+export const badgeLost = async (req, res) => {
     console.log('badge Won started');
     try {
-        const { playerId, badge } = req.body;
+        const { playerId, numBadge } = req.body;
         const player = getPlayerById(playerId);
-        console.log('player:' + player);
+        console.log('player:' + player.name);
         if (!player) {
             return res.status(404).json({ message: 'Jugador no encontrado' });
         }
-        player.winBadge(badge); 
-        console.log(player.name + ' badge won: ' + badge);
+        player.BadgeLost(numBadge); 
+        console.log(player.name + ' badge LOST: ' + numBadge);
         updateGameAndNotify();
         // Aquí, lógica para actualizar el jugador en la base de datos con el nuevo Pokémon
 
-        res.status(200).json({ message: 'Badge added successfully', player });
+        res.status(200).json({ message: 'Badge removed successfully', player });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -188,3 +191,26 @@ export const changePosition  = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 };
+
+export const increaseLevel  = async (req, res) => {
+    console.log('increase Level ');
+    try {
+        const { playerId, pokemonId } = req.body;
+        const player = getPlayerById(playerId);
+        if (!player) {
+            return res.status(404).json({ message: 'Jugador no encontrado' });
+        }
+        player.increasePokemonLevel(pokemonId);
+        console.log('Pokemon actualizado ');
+        updateGameAndNotify();
+        // Aquí, lógica para actualizar el jugador en la base de datos con el nuevo Pokémon
+
+        res.status(200).json({ message: 'Position updated', player });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
+
+
+
