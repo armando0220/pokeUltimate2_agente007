@@ -1,7 +1,7 @@
 .Badge{  
     background-size: contain;
     background-repeat: no-repeat;
-    height: 10vh;
+    height: 8vh;
     width: 6vw;
     filter: brightness(20%)
 }
@@ -9,7 +9,7 @@
 .Bagde_win{
     background-size: contain;
     background-repeat: no-repeat;
-    height: 10vh;
+    height: 8vh;
     width: 6vw;
     filter: brightness(100%)
 }
@@ -39,7 +39,8 @@
     .allBadges{
         display: flex;
         width: 80%;
-        justify-content:space-around;
-        margin-left: 10%;
+        justify-content:center;
+        align-items: center;
+     
         
         }

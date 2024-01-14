@@ -1,7 +1,7 @@
 
 import Types from './Types';
 
-const Pokemon = ({  id,name,level,extra,type1,type2,pokedex , onDelete , currentPlayer , onIncreaseLevel}) => {
+const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex , onDelete , currentPlayer , onIncreaseLevel, onEvolvePokemon}) => {
    
     const img_id = `img_${id}`;
     const level_id = `level_${id}`;
@@ -29,6 +29,12 @@ const Pokemon = ({  id,name,level,extra,type1,type2,pokedex , onDelete , current
         // Limpia el campo de entrada después de agregar
     };
 
+    const handleEvolvePokemon = () => {
+        console.log(evolution);
+        onEvolvePokemon(currentPlayer.id, id , evolution);
+        // Limpia el campo de entrada después de agregar
+    };
+
     const handleIncreaseLevel = () => {
         console.log ('Player ID: ' + currentPlayer.id);
         console.log ('pokemon ID :' + id);
@@ -41,12 +47,14 @@ const Pokemon = ({  id,name,level,extra,type1,type2,pokedex , onDelete , current
             <h1 className="level_pokemon" > {level}</h1>
             {extra > 0 && <h1 className="level_extra"> + {extra} </h1>}
             </div>
+            {extra >= nextLevel && nextLevel !== 0 && <div className="button_evolve" onClick={handleEvolvePokemon}> </div>}
             <h1 className="name_pokemon" id={name_id}> {name}</h1>
             <div className="types_div"> 
             <Types Type={type1}  Clase={type1_class} type_id={type_id1}/>
             { type2_true === true && <Types Type={type2}  Clase={type2_class} type_id={type_id2}/>}
             </div>
             <div className="delete_pokemon" id={delete_id} onClick={handleDeletePokemon} > </div>
+
         </div>
     )
 };

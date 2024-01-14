@@ -1,12 +1,37 @@
-import React, {useState} from 'react';
+import React, {useState,useEffect,useCallback} from 'react';
 import Pokemon from './Pokemon';
 import AddPokemon from './AddPokemon';
 import ModalMonedas from './modals/ModalMonedas.js';
 import ModalTienda from './modals/ModalTienda.js';
 
 
-const Player = ({ currentPlayer, onNextTurn, onAddPokemon, onDeletePokemon ,onUpdateCoins ,increaseLevel ,badgeWon,badgeLost}) => {
-   
+
+const Player = ({ currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,onPrevTurn,onNextView,onPrevView, onAddPokemon,onEvolvePokemon, onDeletePokemon ,onUpdateCoins ,increaseLevel ,badgeWon,badgeLost}) => {
+
+    const handleKeyDown = useCallback((event) => {
+        switch(event.key) {
+            case 'ArrowRight':
+                onNextView();
+                break;
+            case 'ArrowLeft':
+                onPrevView();
+                break;
+            default:
+                break;
+        }
+    }, [onNextView, onPrevView]);
+    
+    useEffect(() => {
+        document.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [handleKeyDown]); // Ahora handleKeyDown es una dependencia
+
+  
+
+
     const [showModalCoins, setShowModalCoins] = useState(false);
     const [showModalStore, setShowModalStore] = useState(false);
 
@@ -28,67 +53,102 @@ const Player = ({ currentPlayer, onNextTurn, onAddPokemon, onDeletePokemon ,onUp
     const handleBadge = (num) => {
         const badgeNumber = `badge${num}`;
         console.log(badgeNumber);
-        console.log(currentPlayer[badgeNumber]);
+        console.log(currentPlayerView[badgeNumber]);
     
-        if (currentPlayer[badgeNumber] === false) {
+        if (currentPlayerView[badgeNumber] === false) {
             console.log("Enviar badge WIN");
-            badgeWon(currentPlayer.id, num);
+            badgeWon(currentPlayerView.id, num);
         } else {
             console.log("Enviar badge Lost");
-            badgeLost(currentPlayer.id, num);
+            badgeLost(currentPlayerView.id, num);
         }
     };
     
 
     return (
         <div className="CurrentPlayerView">
-            <h1>Poke App </h1>
             <div className="Title_pokeApp">
-            <h3>Jugador Actual: {currentPlayer.name}</h3>
-            <h4> ${currentPlayer.coins}</h4>
+            <div className='Position_CurrentPlayer'> #{currentPlayerView.position} </div>
+            <div className='Name_CurrentPlayer'> {currentPlayerView.name}</div>
+           
                 
-            </div>
+           
             <div className='allBadges'>
-                <div className={`${currentPlayer.badge1 ? 'Bagde_win' : 'Badge'}`} id='Badge1' onClick={()=> handleBadge(1)}> </div>
-                <div className={`${currentPlayer.badge2 ? 'Bagde_win' : 'Badge'}`} id='Badge2' onClick={()=> handleBadge(2)}> </div>
-                <div className={`${currentPlayer.badge3 ? 'Bagde_win' : 'Badge'}`} id='Badge3' onClick={()=> handleBadge(3)}> </div>
-                <div className={`${currentPlayer.badge4 ? 'Bagde_win' : 'Badge'}`} id='Badge4' onClick={()=> handleBadge(4)}> </div>
-                <div className={`${currentPlayer.badge5 ? 'Bagde_win' : 'Badge'}`} id='Badge5' onClick={()=> handleBadge(5)}> </div>
-                <div className={`${currentPlayer.badge6 ? 'Bagde_win' : 'Badge'}`} id='Badge6' onClick={()=> handleBadge(6)}> </div>
-                <div className={`${currentPlayer.badge7 ? 'Bagde_win' : 'Badge'}`} id='Badge7' onClick={()=> handleBadge(7)}> </div>
-                <div className={`${currentPlayer.badge8 ? 'Bagde_win' : 'Badge'}`} id='Badge8' onClick={()=> handleBadge(8)}> </div>
+                <div className={`${currentPlayerView.badge1 ? 'Bagde_win' : 'Badge'}`} id='Badge1' onClick={()=> handleBadge(1)}> </div>
+                <div className={`${currentPlayerView.badge2 ? 'Bagde_win' : 'Badge'}`} id='Badge2' onClick={()=> handleBadge(2)}> </div>
+                <div className={`${currentPlayerView.badge3 ? 'Bagde_win' : 'Badge'}`} id='Badge3' onClick={()=> handleBadge(3)}> </div>
+                <div className={`${currentPlayerView.badge4 ? 'Bagde_win' : 'Badge'}`} id='Badge4' onClick={()=> handleBadge(4)}> </div>
+                <div className={`${currentPlayerView.badge5 ? 'Bagde_win' : 'Badge'}`} id='Badge5' onClick={()=> handleBadge(5)}> </div>
+                <div className={`${currentPlayerView.badge6 ? 'Bagde_win' : 'Badge'}`} id='Badge6' onClick={()=> handleBadge(6)}> </div>
+                <div className={`${currentPlayerView.badge7 ? 'Bagde_win' : 'Badge'}`} id='Badge7' onClick={()=> handleBadge(7)}> </div>
+                <div className={`${currentPlayerView.badge8 ? 'Bagde_win' : 'Badge'}`} id='Badge8' onClick={()=> handleBadge(8)}> </div>
             </div>
-            
+            <div className='Money_CurrentPlayer'> ${currentPlayerView.coins}</div>
+            <button onClick={handleOpenModalCoins}>COINS</button>
+            </div>
+
+          
+          <div className='MainPokemons_Player'>   
+            <div onClick={onPrevView} className='prevPlayerView'></div>
             <div className="All_Pokemons"> 
-               
-                    {currentPlayer.pokemons.map(pokemon => (
+                    {currentPlayerView.pokemons.map(pokemon => (
                          <Pokemon 
                          key={pokemon.id}
                          id={pokemon.id}
                          name={pokemon.name} 
                          level={pokemon.level} 
                          extra={pokemon.extra}
+                         nextLevel = {pokemon.nextLevel}
+                         evolution = {pokemon.evolution}
                          type1={pokemon.type1}
                          type2={pokemon.type2}  
                          pokedex={pokemon.pokedex}
                          onDelete={onDeletePokemon}
-                         currentPlayer={currentPlayer} 
+                         currentPlayer={currentPlayerView} 
                          onIncreaseLevel={increaseLevel}
-                        
-                         />
+                         onEvolvePokemon={onEvolvePokemon} />
                        
                     ))}
-            {currentPlayer.pokemons.length < 6 && <AddPokemon onAdd={onAddPokemon} currentPlayer={currentPlayer} />}
-        </div>  
-            
-           
-            <button onClick={onNextTurn}>Siguiente Jugador</button>
-   
-            <button onClick={handleOpenModalCoins}>COINS</button>
-            <ModalMonedas show={showModalCoins} onClose={handleCloseModalCoins} currentPlayer={currentPlayer} onUpdateCoins={onUpdateCoins}/>
-            <button onClick={handleOpenModalStore}>Tienda</button>
-            <ModalTienda show={showModalStore} onClose={handleCloseModalStore} currentPlayer={currentPlayer} onUpdateCoins={onUpdateCoins}/>
+            {currentPlayerView.pokemons.length < 6 && <AddPokemon onAdd={onAddPokemon} currentPlayer={currentPlayerView} />}
+                </div>  
+            <div onClick={onNextView} className='nextPlayerView'></div>
         </div>
+           
+           
+
+         
+
+     
+   
+            <ModalMonedas show={showModalCoins} onClose={handleCloseModalCoins} currentPlayer={currentPlayerView} onUpdateCoins={onUpdateCoins}/>
+            
+            <ModalTienda show={showModalStore} onClose={handleCloseModalStore} currentPlayer={currentPlayerView} onUpdateCoins={onUpdateCoins}/>
+        
+
+        <div className='players_turns'>
+            {AllPlayers.map((player) => (
+             <div 
+             className={currentPlayerTurn.id === player.id ? 'player_ON_turn' : 'player_turn_box'}
+             key={player.id}
+         >
+             <p>{player.name}</p>
+         </div>
+            ))}
+
+            <div className='NextTurnButton' onClick={onNextTurn} > <div className='nextTurnImage'> </div>Next Turn</div>
+            </div>
+
+            <div className='Botom_PlayerView'> 
+            <button onClick={handleOpenModalStore}>Tienda</button>
+                <div className='Time_CurrentPlayer'>
+                    <h4> {currentPlayerView.hours}hrs</h4>
+                    <h4> {currentPlayerView.minutes}min</h4>
+                    <h4> {currentPlayerView.seconds}sec</h4>
+                </div>
+            </div>
+        </div>
+
+
     );
 };
 

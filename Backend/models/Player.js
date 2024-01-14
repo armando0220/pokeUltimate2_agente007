@@ -29,6 +29,9 @@ class Player {
         this.seconds = 0;
         this.points = 0;
         this.position= 1;
+        this.timeSpent = 0; // Tiempo total en segundos
+        this.turnStartTime = null;
+        this.totalPokemons =0;
         
 
 
@@ -36,7 +39,13 @@ class Player {
 
     addPokemon(pokemon) {
         this.pokemons.push(pokemon);
+        this.totalPokemons += 1;
         // Lógica adicional para agregar Pokémon
+    }
+    addPokemonbyIndex(pokemon, index){
+        this.pokemons[index] = pokemon;
+        this.totalPokemons += 1;
+      
     }
 
     removePokemonById(pokemonId) {
@@ -106,6 +115,27 @@ class Player {
         }
         pokemon.addExtra();
 
+    }
+
+    startTurn() {
+        this.turnStartTime = Date.now(); // Guardar la hora de inicio del turno
+    }
+
+    // Método para terminar el turno y actualizar el tiempo total
+    endTurn() {
+        if (this.turnStartTime) {
+            const turnDuration = (Date.now() - this.turnStartTime) / 1000; // Duración en segundos
+            this.timeSpent += turnDuration; // Sumar al tiempo total
+            this.turnStartTime = null; // Resetear la hora de inicio del turno
+        }
+    }
+
+    turnTime(segundosTotales) {
+        this.hours = Math.floor(segundosTotales / 3600);
+        this.minutes = Math.floor((segundosTotales % 3600) / 60);
+        this.seconds = parseFloat((segundosTotales % 60).toFixed(2));
+    
+        
     }
 
 

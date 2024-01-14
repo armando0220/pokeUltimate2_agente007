@@ -33,15 +33,15 @@ export const addPokemonToPlayer = async (req, res) => {
 
         // Busca el Pokémon en la base de datos
         const pokemonData = await db.get("SELECT * FROM pokemons WHERE POKEDEX = ?", [formattedPokemonId]);
-        console.log('pokemonData');
-        console.log(pokemonData);
+     
         if (!pokemonData) {
             return res.status(404).json({ message: 'Pokémon no encontrado' });
         }
 
+        const uniqueId = player.name + '_' + pokemonData.POKEDEX + '_' + player.totalPokemons;
         // Crear una instancia de Pokémon
         const pokemon = new Pokemons(
-            pokemonData.UID,
+            uniqueId,
             pokemonData.POKEDEX,
             pokemonData.NAME,
             pokemonData.TYPE1,
@@ -49,6 +49,7 @@ export const addPokemonToPlayer = async (req, res) => {
             pokemonData.LEVEL,
             pokemonData.ATK1,
             pokemonData.ATK2,
+            pokemonData.NEXT_LEVEL,
             pokemonData.EVOLUTION,
             pokemonData.MEGA
         );
@@ -59,6 +60,71 @@ export const addPokemonToPlayer = async (req, res) => {
 
         player.addPokemon(pokemon);
         console.log(player.name + ' ha agreago al pokemon ' + pokemon.name );
+        updateGameAndNotify();
+        // Aquí, lógica para actualizar el jugador en la base de datos con el nuevo Pokémon
+
+        res.status(200).json({ message: 'Pokémon agregado al jugador', player });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
+export const evolvePokemon = async (req, res) => {
+    console.log('evolve Pokemon started');
+    try {
+        const db = await openDb();
+        const { playerId, pokemonId,newPokemonId } = req.body;
+
+
+        // Obtener el jugador por su ID
+        const player = getPlayerById(playerId);
+        console.log('player ' + player.name);
+        if (!player) {
+            return res.status(404).json({ message: 'Jugador no encontrado' });
+        }
+
+        const oldPkmIndex = player.pokemons.findIndex(pkmn => pkmn.id === pokemonId);
+        console.log('index' + oldPkmIndex);
+        if (oldPkmIndex === -1) {
+            console.log('Pokémon no encontrado');
+            return;
+        }
+
+        // Asegurarse de que pokemonId tenga siempre 3 dígitos
+        console.log('newPokemonId' + newPokemonId);
+        const formattedPokemonId = newPokemonId.toString().padStart(3, '0');
+        console.log('pokedex nuevo' + formattedPokemonId);
+   
+
+        // Busca el Pokémon en la base de datos
+        const pokemonData = await db.get("SELECT * FROM pokemons WHERE POKEDEX = ?", [formattedPokemonId]);
+    
+        if (!pokemonData) {
+            return res.status(404).json({ message: 'Pokémon no encontrado' });
+        }
+
+        const uniqueId = player.name + '_' + pokemonData.POKEDEX + '_' + player.totalPokemons;
+        // Crear una instancia de Pokémon
+        const newPokemon = new Pokemons(
+            uniqueId,
+            pokemonData.POKEDEX,
+            pokemonData.NAME,
+            pokemonData.TYPE1,
+            pokemonData.TYPE2,
+            pokemonData.LEVEL,
+            pokemonData.ATK1,
+            pokemonData.ATK2,
+            pokemonData.NEXT_LEVEL,
+            pokemonData.EVOLUTION,
+            pokemonData.MEGA
+        );
+
+        // Aquí, necesitarás obtener el jugador (Player) por su ID y agregar el Pokémon
+        // Esta parte dependerá de cómo estás almacenando y manejando los datos de los jugadores
+      
+        player.addPokemonbyIndex(newPokemon,oldPkmIndex);
+       
+        console.log(player.name + ' ha agreago al pokemon ' + newPokemon.name );
         updateGameAndNotify();
         // Aquí, lógica para actualizar el jugador en la base de datos con el nuevo Pokémon
 
@@ -200,6 +266,8 @@ export const increaseLevel  = async (req, res) => {
         if (!player) {
             return res.status(404).json({ message: 'Jugador no encontrado' });
         }
+
+        
         player.increasePokemonLevel(pokemonId);
         console.log('Pokemon actualizado ');
         updateGameAndNotify();

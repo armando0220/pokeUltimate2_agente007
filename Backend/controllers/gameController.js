@@ -28,6 +28,54 @@ export const nextTurn = async (req, res) => {
         game.nextTurn();
         game.calculatePoints(); 
         game.updatePlayerPositions(); 
+        updateGameAndNotify(); // Asegúrate de que esta función envíe una respuesta
+
+        res.status(200).json({ message: 'Turno avanzado' });
+    } catch (error) {
+        console.error("Error en nextTurn:", error);
+        res.status(500).json({ message: error.message });
+    }
+};
+
+export const prevTurn = async (req, res) => {
+    try {
+        const game = getGame();
+        game.previousTurn();
+        game.calculatePoints(); 
+        game.updatePlayerPositions(); 
+
+        updateGameAndNotify(); // Asegúrate de que esta función envíe una respuesta
+
+        res.status(200).json({ message: 'Turno avanzado' });
+    } catch (error) {
+        console.error("Error en nextTurn:", error);
+        res.status(500).json({ message: error.message });
+    }
+};
+
+
+export const nextPlayerView = async (req, res) => {
+    try {
+        const game = getGame();
+        game.nextPlayerView();
+        game.calculatePoints(); 
+        game.updatePlayerPositions(); 
+
+        updateGameAndNotify(); // Asegúrate de que esta función envíe una respuesta
+
+        res.status(200).json({ message: 'Turno avanzado' });
+    } catch (error) {
+        console.error("Error en nextTurn:", error);
+        res.status(500).json({ message: error.message });
+    }
+};
+
+export const prevPlayerView = async (req, res) => {
+    try {
+        const game = getGame();
+        game.prevPlayerView();
+        game.calculatePoints(); 
+        game.updatePlayerPositions(); 
 
         updateGameAndNotify(); // Asegúrate de que esta función envíe una respuesta
 

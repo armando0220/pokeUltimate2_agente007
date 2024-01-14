@@ -1,5 +1,5 @@
 class Pokemons {
-    constructor(id,pokedex,name,type1,type2,level,attack1,attack2,evolution,mega) {
+    constructor(id,pokedex,name,type1,type2,level,attack1,attack2,nextLevel,evolution,mega) {
         this.id = id;
         this.pokedex = pokedex;
         this.name = name;
@@ -10,6 +10,7 @@ class Pokemons {
         this.attack2 = attack2;
         this.attack3 = {};
         this.extra = 0;
+        this.nextLevel = nextLevel;
         this.totalLevel = level;
         this.attacth = "None";
         this.state = "Normal";
