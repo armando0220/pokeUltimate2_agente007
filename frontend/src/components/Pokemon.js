@@ -1,7 +1,8 @@
-
+import React, {useState} from 'react';
 import Types from './Types';
+import ModalAttach from './modals/ModalAttach';
 
-const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex , onDelete , currentPlayer , onIncreaseLevel, onEvolvePokemon}) => {
+const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex ,attached, onDelete , currentPlayer , onIncreaseLevel, onEvolvePokemon,onAttach}) => {
    
     const img_id = `img_${id}`;
     const level_id = `level_${id}`;
@@ -40,6 +41,37 @@ const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex 
         console.log ('pokemon ID :' + id);
         onIncreaseLevel(currentPlayer.id,id)
     }
+
+
+    const [showModalAttach, setShowModalAttach] = useState(false);
+
+
+    const handleOpenModalAttach = () => {
+        setShowModalAttach(true);
+    };
+
+    const handleCloseModalAttach = () => {
+        setShowModalAttach(false);
+    };
+
+    const getAttachedClass = (attached) => {
+        switch (attached) {
+            case "MT":
+                return "attached-mt";
+            case "Protein":
+                return "attached-protein";
+            case "Potion":
+                return "attached-potion";
+            case "Claw":
+                return "attached-claw";
+            case "Mega":
+                return "attached-mega";
+            default:
+                return "attached-none";
+        }
+    };
+
+
     return (
         <div className="pokemon" id={box_id} >
             <div className= "img_pokemon" id={img_id} style={{ backgroundImage: `url(${imageUrl})`}}> </div>
@@ -53,8 +85,13 @@ const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex 
             <Types Type={type1}  Clase={type1_class} type_id={type_id1}/>
             { type2_true === true && <Types Type={type2}  Clase={type2_class} type_id={type_id2}/>}
             </div>
+            {attached === "None" && <div className="attath_button" onClick={handleOpenModalAttach}>Attach</div>}
+              {attached !== "None" && (
+                <div className={`attached-item ${getAttachedClass(attached)}` } onClick={handleOpenModalAttach}></div>
+            )}
             <div className="delete_pokemon" id={delete_id} onClick={handleDeletePokemon} > </div>
 
+            <ModalAttach show={showModalAttach} onClose={handleCloseModalAttach} currentPlayer={currentPlayer} pokemonId={id} onAttach={onAttach} />
         </div>
     )
 };

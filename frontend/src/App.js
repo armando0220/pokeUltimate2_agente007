@@ -48,6 +48,21 @@ function App() {
       
   };
 
+  const continueGame = async () => {
+    try {
+      const response = await fetch(`${SERVER_IP}/continue-game`, {
+          method: 'POST',
+          headers: {
+              'Content-Type': 'application/json',
+          },
+      });
+      const data = await response.json();
+  } catch (error) {
+      console.error('Error al iniciar el juego:', error);
+  }
+      
+  };
+
   const nextTurn = async () => {
     try {
         const response = await fetch(`${SERVER_IP}/next-turn`, {
@@ -238,6 +253,28 @@ const increaseLevel = async (playerId ,pokemonId) => {
 };
 
 
+const attachItem = async (playerId ,pokemonId,itemAttached) => {
+    try {
+        const response = await fetch(`${SERVER_IP}/attach-item`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ playerId, pokemonId,itemAttached}),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error al agregar item:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar item:', error);
+    }
+};
+
 const badgeWon = async (playerId ,numBadge) => {
     try {
         const response = await fetch(`${SERVER_IP}/badge-won`, {
@@ -289,8 +326,9 @@ const badgeLost = async (playerId ,numBadge) => {
 return (
     <Router>
         <Routes>
-            <Route path="/" element={<Game onStartGame={startGame} isGameStarted={isGameStarted} />} />
-            <Route path="/game" element={<Player currentPlayerTurn={game.players[game.currentTurn]} currentPlayerView={game.players[game.currentView]} AllPlayers={game.players}onNextTurn={nextTurn} onPrevTurn={prevTurn} onNextView={nextView} onPrevView={prevView} onAddPokemon={addPokemonToPlayer} onEvolvePokemon={evolvePokemon} onDeletePokemon={removePokemonToPlayer} onUpdateCoins={updateCoins} increaseLevel={increaseLevel} badgeWon={badgeWon} badgeLost={badgeLost}/>} />
+            <Route path="/" element={<Game onStartGame={startGame} isGameStarted={isGameStarted} onContinueGame={continueGame}/>} />
+            <Route path="/game" element={<Player currentPlayerTurn={game.players[game.currentTurn]} currentPlayerView={game.players[game.currentView]} AllPlayers={game.players}onNextTurn={nextTurn} onPrevTurn={prevTurn} onNextView={nextView} onPrevView={prevView} onAddPokemon={addPokemonToPlayer} onEvolvePokemon={evolvePokemon} onDeletePokemon={removePokemonToPlayer} onUpdateCoins={updateCoins} increaseLevel={increaseLevel} badgeWon={badgeWon} badgeLost={badgeLost}
+            onAttach={attachItem}/>} />
             <Route path="/players" element={<AllPlayers />} />
         </Routes>
     </Router>

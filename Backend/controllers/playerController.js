@@ -1,6 +1,7 @@
 import sqlite3 from 'sqlite3';
 import { open } from 'sqlite';
 import Pokemons from '../models/Pokemons.js';
+import Attacks from '../models/Attacks.js';
 import { getGame ,getPlayerById,updateGameAndNotify } from '../gameInstance.js';
 
 // Función para abrir la base de datos
@@ -12,7 +13,29 @@ async function openDb() {
 }
 
 
+async function  getAttack(idAttack,db){
+    try {
+        const AttackData = await db.get("SELECT * FROM attacks WHERE IDATK = ?", [idAttack]);
+        if (!AttackData) {
+            return res.status(404).json({ message: 'Attack was not found ' });
+        }
 
+        const newAttack = new Attacks(
+            AttackData.IDATK,
+            AttackData.NAME,
+            AttackData.TYPE,
+            AttackData.POWER,
+            AttackData.EFFECT,
+            AttackData.DICE
+
+        )
+        return newAttack;
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+
+
+}
 export const addPokemonToPlayer = async (req, res) => {
     console.log('addPokemonToPlayer started');
     try {
@@ -33,6 +56,12 @@ export const addPokemonToPlayer = async (req, res) => {
 
         // Busca el Pokémon en la base de datos
         const pokemonData = await db.get("SELECT * FROM pokemons WHERE POKEDEX = ?", [formattedPokemonId]);
+        console.log("Looking for Attack 1 ");
+        const Attack1 = await getAttack(pokemonData.ATK1,db);
+        console.log(Attack1);
+        console.log("Looking for Attack 1 ");
+        const Attack2 = await getAttack(pokemonData.ATK2,db);
+        console.log(Attack2);
      
         if (!pokemonData) {
             return res.status(404).json({ message: 'Pokémon no encontrado' });
@@ -47,8 +76,8 @@ export const addPokemonToPlayer = async (req, res) => {
             pokemonData.TYPE1,
             pokemonData.TYPE2,
             pokemonData.LEVEL,
-            pokemonData.ATK1,
-            pokemonData.ATK2,
+            Attack1,
+            Attack2,
             pokemonData.NEXT_LEVEL,
             pokemonData.EVOLUTION,
             pokemonData.MEGA
@@ -60,6 +89,7 @@ export const addPokemonToPlayer = async (req, res) => {
 
         player.addPokemon(pokemon);
         console.log(player.name + ' ha agreago al pokemon ' + pokemon.name );
+        console.log(pokemon);
         updateGameAndNotify();
         // Aquí, lógica para actualizar el jugador en la base de datos con el nuevo Pokémon
 
@@ -281,4 +311,23 @@ export const increaseLevel  = async (req, res) => {
 
 
 
+export const attachItem  = async (req, res) => {
+    console.log('attach item  ');
+    try {
+        const { playerId, pokemonId,itemAttached } = req.body;
+        const player = getPlayerById(playerId);
+        if (!player) {
+            return res.status(404).json({ message: 'Jugador no encontrado' });
+        }
 
+        
+        player.attachItemToPokemon(pokemonId,itemAttached);
+        console.log('Pokemon actualizado');
+        updateGameAndNotify();
+        // Aquí, lógica para actualizar el jugador en la base de datos con el nuevo Pokémon
+
+        res.status(200).json({ message: 'Pokemon updated', player });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};

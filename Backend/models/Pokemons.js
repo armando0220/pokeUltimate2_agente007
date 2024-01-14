@@ -12,7 +12,7 @@ class Pokemons {
         this.extra = 0;
         this.nextLevel = nextLevel;
         this.totalLevel = level;
-        this.attacth = "None";
+        this.attach = "None";
         this.state = "Normal";
         this.evolution = evolution;
         this.mega= mega;
