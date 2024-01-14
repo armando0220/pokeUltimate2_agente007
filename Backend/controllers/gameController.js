@@ -21,6 +21,21 @@ export const startGame = async (req, res) => {
     }
 };
 
+export const continueGame = async (req, res) => {
+    try {
+    const game = getGame();
+    //const io = getIo();
+    //io.emit('gameUpdated', game); // Emite el estado inicial del juego
+    game.calculatePoints(); 
+    game.updatePlayerPositions(); 
+    updateGameAndNotify();
+
+    res.status(201).json(game);
+} catch (error) {
+    res.status(500).json({ message: error.message });
+}
+};
+
 
 export const nextTurn = async (req, res) => {
     try {

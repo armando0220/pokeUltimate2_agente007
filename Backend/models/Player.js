@@ -114,7 +114,16 @@ class Player {
             return;
         }
         pokemon.addExtra();
+    }
 
+    attachItemToPokemon(idPokemon, item){
+        const pokemon = this.pokemons.find(pkmn => pkmn.id === idPokemon);
+        if (!pokemon) {
+            console.log('Pokémon no encontrado');
+            return;
+        }
+        pokemon.addAttach(item);
+        console.log(pokemon);
     }
 
     startTurn() {

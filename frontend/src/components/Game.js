@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const Game = ({ onStartGame, isGameStarted }) => {
+const Game = ({ onStartGame, isGameStarted , onContinueGame}) => {
+    console.log(isGameStarted);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -10,9 +11,14 @@ const Game = ({ onStartGame, isGameStarted }) => {
         }
     }, [isGameStarted, navigate]);
 
+    const handleContinueGame = () => {
+        onContinueGame();
+        navigate("/game");
+    };
     return (
         <div>
-            <button onClick={onStartGame}>Iniciar Juego</button>
+            <button onClick={onStartGame}>Start Game</button>
+          {  <button onClick={handleContinueGame}>Continue Game</button>}
             {/* Resto del componente */}
         </div>
     );

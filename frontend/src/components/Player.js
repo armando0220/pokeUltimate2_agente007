@@ -6,7 +6,8 @@ import ModalTienda from './modals/ModalTienda.js';
 
 
 
-const Player = ({ currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,onPrevTurn,onNextView,onPrevView, onAddPokemon,onEvolvePokemon, onDeletePokemon ,onUpdateCoins ,increaseLevel ,badgeWon,badgeLost}) => {
+
+const Player = ({ currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,onPrevTurn,onNextView,onPrevView, onAddPokemon,onEvolvePokemon, onDeletePokemon ,onUpdateCoins ,increaseLevel ,badgeWon,badgeLost, onAttach}) => {
 
     const handleKeyDown = useCallback((event) => {
         switch(event.key) {
@@ -100,13 +101,15 @@ const Player = ({ currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,on
                          extra={pokemon.extra}
                          nextLevel = {pokemon.nextLevel}
                          evolution = {pokemon.evolution}
+                         attached = {pokemon.attach}
                          type1={pokemon.type1}
                          type2={pokemon.type2}  
                          pokedex={pokemon.pokedex}
                          onDelete={onDeletePokemon}
                          currentPlayer={currentPlayerView} 
                          onIncreaseLevel={increaseLevel}
-                         onEvolvePokemon={onEvolvePokemon} />
+                         onEvolvePokemon={onEvolvePokemon} 
+                         onAttach={onAttach}/>
                        
                     ))}
             {currentPlayerView.pokemons.length < 6 && <AddPokemon onAdd={onAddPokemon} currentPlayer={currentPlayerView} />}
@@ -123,7 +126,8 @@ const Player = ({ currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,on
             <ModalMonedas show={showModalCoins} onClose={handleCloseModalCoins} currentPlayer={currentPlayerView} onUpdateCoins={onUpdateCoins}/>
             
             <ModalTienda show={showModalStore} onClose={handleCloseModalStore} currentPlayer={currentPlayerView} onUpdateCoins={onUpdateCoins}/>
-        
+           
+                        
 
         <div className='players_turns'>
             {AllPlayers.map((player) => (

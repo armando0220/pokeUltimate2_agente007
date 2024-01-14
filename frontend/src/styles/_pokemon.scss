@@ -9,6 +9,7 @@
     justify-content: flex-start;
     align-items:center;
     background-color:rgba(0, 0, 0, 0.9);
+    position: relative;
 }
 
 .img_pokemon{
@@ -44,10 +45,12 @@
     height: 5vh;
     background-size: contain;
     background-repeat: no-repeat;
-    margin-top: 6.5rem;
-    display: block;
+    margin-top: 0rem;
     display: flex;
     align-self: flex-end;
+    justify-self: end;
+    position: absolute;
+    bottom: 0%;
 }
 .delete_pokemon:hover{
 cursor: pointer;
@@ -75,6 +78,47 @@ transform: scale(1.5);
 }
 .level_extra{
     margin-left: 1rem;
+}
+
+.attath_button{
+    color: white;
+    margin-top: 1rem;
+    border-color: aliceblue;
+    border-style: solid;
+}
+
+.attath_button:hover{
+    cursor: pointer;
+}
+
+.attached-item{
+    margin-top: 1rem;
+    width: 3vw;
+    height: 6vh;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+.attached-mt{
+    background-image: url('../images/tm.png');
+
+}
+.attached-protein{
+    background-image: url('../images/protein.webp');
+    
+}
+.attached-potion{
+    background-image: url('../images/potion.webp');
+    
+}
+.attached-claw{
+    background-image: url('../images/claw.png');
+    
+}
+
+.attached-mega{
+    background-image: url('../images/Megaevo.webp');
+    
 }
 
 
