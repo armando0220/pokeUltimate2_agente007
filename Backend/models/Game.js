@@ -5,6 +5,7 @@ class Game {
         this.players = [];
         this.time = 0;
         this.currentTurn = 0;
+        this.currentView = 0;
 
     }
 
@@ -14,8 +15,44 @@ class Game {
     }
 
     nextTurn() {
+
+        if (this.players[this.currentTurn]) {
+            this.players[this.currentTurn].endTurn();
+            this.players[this.currentTurn].turnTime(this.players[this.currentTurn].timeSpent);
+            console.log("hours:" + this.players[this.currentTurn].hours);
+            console.log("minutes:" + this.players[this.currentTurn].minutes);
+            console.log("second:" + this.players[this.currentTurn].seconds);
+                }
+
         this.currentTurn = (this.currentTurn + 1) % this.players.length;
         this.players[this.currentTurn].coins +=1;
+
+        if (this.players[this.currentTurn]) {
+            this.players[this.currentTurn].startTurn();
+        }
+    }
+
+    previousTurn() {
+        if (this.currentTurn === 0) {
+            this.currentTurn = this.players.length - 1;
+        } else {
+            // De lo contrario, simplemente retrocede un turno
+            this.currentTurn -= 1;
+        }
+        this.players[this.currentTurn].coins -= 1;
+    }
+
+    nextPlayerView() {
+        this.currentView = (this.currentView + 1) % this.players.length;
+    }
+
+    prevPlayerView() {
+        if (this.currentView === 0) {
+            this.currentView = this.players.length - 1;
+        } else {
+            // De lo contrario, simplemente retrocede un turno
+            this.currentView -= 1;
+        }
     }
 
    

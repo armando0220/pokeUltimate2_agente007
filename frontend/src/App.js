@@ -7,6 +7,8 @@ import { io } from 'socket.io-client';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import "./styles/app.scss";
 
+import SERVER_IP from './config.js';
+
 
 function App() {
   const [game, setGame] = useState({ players: [], currentTurn: 0 });
@@ -14,7 +16,7 @@ function App() {
 
   useEffect(() => {
     // Establecer la conexión con el servidor de Socket.io
-    const socket = io('http://192.168.0.35:3001');
+    const socket = io(SERVER_IP);
 
     // Escuchar el evento 'gameUpdated'
     socket.on('gameUpdated', (updatedGameData) => {
@@ -31,7 +33,7 @@ function App() {
 
   const startGame = async () => {
     try {
-      const response = await fetch('http://192.168.0.35:3001/start-game', {
+      const response = await fetch(`${SERVER_IP}/start-game`, {
           method: 'POST',
           headers: {
               'Content-Type': 'application/json',
@@ -48,7 +50,64 @@ function App() {
 
   const nextTurn = async () => {
     try {
-        const response = await fetch('http://192.168.0.35:3001/next-turn', {
+        const response = await fetch(`${SERVER_IP}/next-turn`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error en la respuesta del servidor: ${response.status}`);
+        }
+
+        // Procesar la respuesta si es necesario
+    } catch (error) {
+        console.error('Error al avanzar al siguiente jugador:', error);
+    }
+};
+
+const prevTurn = async () => {
+    try {
+        const response = await fetch(`${SERVER_IP}/prev-turn`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error en la respuesta del servidor: ${response.status}`);
+        }
+
+        // Procesar la respuesta si es necesario
+    } catch (error) {
+        console.error('Error al avanzar al siguiente jugador:', error);
+    }
+};
+
+const nextView = async () => {
+    try {
+        const response = await fetch(`${SERVER_IP}/next-view`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error en la respuesta del servidor: ${response.status}`);
+        }
+
+        // Procesar la respuesta si es necesario
+    } catch (error) {
+        console.error('Error al avanzar al siguiente jugador:', error);
+    }
+};
+
+const prevView = async () => {
+    try {
+        const response = await fetch(`${SERVER_IP}/prev-view`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -67,7 +126,7 @@ function App() {
 
 const addPokemonToPlayer = async (playerId, pokemonId) => {
     try {
-        const response = await fetch('http://192.168.0.35:3001/add-pokemon', {
+        const response = await fetch(`${SERVER_IP}/add-pokemon`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -87,9 +146,32 @@ const addPokemonToPlayer = async (playerId, pokemonId) => {
     }
 };
 
+const evolvePokemon = async (playerId, pokemonId, newPokemonId) => {
+    try {
+        const response = await fetch(`${SERVER_IP}/evolve-pokemon`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ playerId, pokemonId,newPokemonId}),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar Pokémon:', error);
+    }
+};
+
+
 const removePokemonToPlayer = async (playerId, pokemonId) => {
     try {
-        const response = await fetch('http://192.168.0.35:3001/remove-pokemon', {
+        const response = await fetch(`${SERVER_IP}/remove-pokemon`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -111,7 +193,7 @@ const removePokemonToPlayer = async (playerId, pokemonId) => {
 
 const updateCoins = async (playerId, coins) => {
     try {
-        const response = await fetch('http://192.168.0.35:3001/update-coins', {
+        const response = await fetch(`${SERVER_IP}/update-coins`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -135,7 +217,7 @@ const updateCoins = async (playerId, coins) => {
 
 const increaseLevel = async (playerId ,pokemonId) => {
     try {
-        const response = await fetch('http://192.168.0.35:3001/increase-level', {
+        const response = await fetch(`${SERVER_IP}/increase-level`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -158,7 +240,7 @@ const increaseLevel = async (playerId ,pokemonId) => {
 
 const badgeWon = async (playerId ,numBadge) => {
     try {
-        const response = await fetch('http://192.168.0.35:3001/badge-won', {
+        const response = await fetch(`${SERVER_IP}/badge-won`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -180,7 +262,7 @@ const badgeWon = async (playerId ,numBadge) => {
 
 const badgeLost = async (playerId ,numBadge) => {
     try {
-        const response = await fetch('http://192.168.0.35:3001/badge-lost', {
+        const response = await fetch(`${SERVER_IP}/badge-lost`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -208,7 +290,7 @@ return (
     <Router>
         <Routes>
             <Route path="/" element={<Game onStartGame={startGame} isGameStarted={isGameStarted} />} />
-            <Route path="/game" element={<Player currentPlayer={game.players[game.currentTurn]} onNextTurn={nextTurn} onAddPokemon={addPokemonToPlayer} onDeletePokemon={removePokemonToPlayer} onUpdateCoins={updateCoins} increaseLevel={increaseLevel} badgeWon={badgeWon} badgeLost={badgeLost}/>} />
+            <Route path="/game" element={<Player currentPlayerTurn={game.players[game.currentTurn]} currentPlayerView={game.players[game.currentView]} AllPlayers={game.players}onNextTurn={nextTurn} onPrevTurn={prevTurn} onNextView={nextView} onPrevView={prevView} onAddPokemon={addPokemonToPlayer} onEvolvePokemon={evolvePokemon} onDeletePokemon={removePokemonToPlayer} onUpdateCoins={updateCoins} increaseLevel={increaseLevel} badgeWon={badgeWon} badgeLost={badgeLost}/>} />
             <Route path="/players" element={<AllPlayers />} />
         </Routes>
     </Router>

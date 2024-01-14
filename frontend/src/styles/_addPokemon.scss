@@ -1,7 +1,7 @@
 .add_pokemon{
     margin-top: 5rem;
     height: 60vh;
-    width: 17%;
+    width: 15vw;
     border-color: palevioletred;
     border-style: solid;
     display: flex;
@@ -13,18 +13,19 @@
     input{ 
         height: 3vh;
         color: aliceblue;
-        background-color: purple ;
+        background-color: rgb(170, 64, 170) ;
         text-align: center;
         font-size: 1rem;
 
     }
     button{
         margin-top: 2rem;
-        height: 3vh;
+        height: 4vh;
         width: 5vw;
-        background-color: rgb(227, 195, 229);
-        color: rgb(34, 34, 33);
+        background-color: rgb(242, 72, 72);
+        color: rgb(255, 255, 255);
         border-radius: 60%;
+        border-color: rgb(242, 72, 72);
         
     }
     button:hover{
@@ -37,6 +38,21 @@
 
 .Pokeball_image{
     width: 10vw;
-    margin-top: 75%;
+    margin-top: 50%;
     margin-bottom: 10%;
+}
+
+
+.button_evolve{
+ background-image: url('../images/Evolution_icon.webp');
+height: 4vh;
+width: 2vw;
+background-size: contain;
+background-position: center center;
+background-repeat: no-repeat;
+}
+
+.button_evolve:hover{
+    transform: scale(1.5);
+    cursor: pointer;
 }
