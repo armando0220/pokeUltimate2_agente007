@@ -3,7 +3,7 @@
     background-repeat: no-repeat;
     height: 8vh;
     width: 6vw;
-    filter: brightness(20%)
+    filter: brightness(20%);
 }
 
 .Bagde_win{
@@ -11,7 +11,7 @@
     background-repeat: no-repeat;
     height: 8vh;
     width: 6vw;
-    filter: brightness(100%)
+    filter: brightness(100%);
 }
 .Badge:hover{
     transform: scale(1.5);
@@ -35,6 +35,13 @@
     background-image: url("../images/badges/badge7.png");}
 #Badge8{
     background-image: url("../images/badges/badge8.png");}
+
+#Elite{
+    background-image: url("../images/badges/elite.png");
+    margin-left: 1.5rem;
+}
+ #BadgeChampion{
+    background-image: url("../images/badges/campion.png");}
 
     .allBadges{
         display: flex;

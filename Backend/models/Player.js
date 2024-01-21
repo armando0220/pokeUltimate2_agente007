@@ -6,7 +6,7 @@ class Player {
         this.turn = turn;
         this.pokemons = [];
         this.coins = 3;
-        this.myTurn = false;
+        this.isMyTurn = false;
         this.badge1 = false;
         this.badge2 = false;
         this.badge3 = false;
@@ -15,6 +15,8 @@ class Player {
         this.badge6 = false;
         this.badge7 = false;
         this.badge8 = false;
+        this.badge9 = false;
+        this.badge10 = false;
         this.frontierPink = false;
         this.frontierGreen = false;
         this.frontierBlue = false;
@@ -22,8 +24,6 @@ class Player {
         this.frontierRed = false;
         this.frontierGolden = false;
         this.teamRocket = false;
-        this.elite = false;
-        this.champion = false;
         this.hours = 0;
         this.minutes = 0;
         this.seconds = 0;
@@ -126,6 +126,16 @@ class Player {
         console.log(pokemon);
     }
 
+    changeState(idPokemon){
+        const pokemon = this.pokemons.find(pkmn => pkmn.id === idPokemon);
+        if (!pokemon) {
+            console.log('Pokémon no encontrado');
+            return;
+        }
+        pokemon.setState();
+        console.log(pokemon);
+    }
+
     startTurn() {
         this.turnStartTime = Date.now(); // Guardar la hora de inicio del turno
     }
@@ -142,7 +152,7 @@ class Player {
     turnTime(segundosTotales) {
         this.hours = Math.floor(segundosTotales / 3600);
         this.minutes = Math.floor((segundosTotales % 3600) / 60);
-        this.seconds = parseFloat((segundosTotales % 60).toFixed(2));
+        this.seconds = Math.floor((segundosTotales % 60));
     
         
     }

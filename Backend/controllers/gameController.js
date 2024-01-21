@@ -101,3 +101,17 @@ export const prevPlayerView = async (req, res) => {
     }
 };
 
+export const startBattle = async (req, res) => {
+    try {
+        const game = getGame();
+        game.calculatePoints(); 
+        game.updatePlayerPositions(); 
+        updateGameAndNotify(); // Asegúrate de que esta función envíe una respuesta
+
+        res.status(200).json({ message: 'Battle Started ' });
+    } catch (error) {
+        console.error("Error en Battle:", error);
+        res.status(500).json({ message: error.message });
+    }
+};
+

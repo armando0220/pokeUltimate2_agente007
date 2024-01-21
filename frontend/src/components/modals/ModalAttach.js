@@ -20,15 +20,18 @@ const ModalAttach = ({ show, onClose,currentPlayer,pokemonId,onAttach}) => {
 
     return (
         <div className="modal-backdrop">
-            <div className="modal">
-               <div>Items to Attach</div>
-               <button onClick={() => attachItemHandle(currentPlayer,pokemonId,"MT")}>MT</button>
-               <button onClick={() => attachItemHandle(currentPlayer,pokemonId,"Protein")}>Protein</button>
-               <button onClick={() => attachItemHandle(currentPlayer,pokemonId,"Potion")}>Potion</button>
-               <button onClick={() => attachItemHandle(currentPlayer,pokemonId,"Claw")}>Claw</button>
-               <button onClick={() => attachItemHandle(currentPlayer,pokemonId,"Mega")}>Mega Stone</button>
-               <button onClick={() => attachItemHandle(currentPlayer,pokemonId,"None")}>None</button>
-                <button onClick={onClose}>close</button>
+            <div className="modal-attach">
+               <div className='Title-modal'>Items to Attach</div>
+               <div className="Attach_all_options" >
+               
+               <div onClick={() => attachItemHandle(currentPlayer,pokemonId,"MT")} className='Attach-item-option attach-MT'></div>
+               <div onClick={() => attachItemHandle(currentPlayer,pokemonId,"Protein")} className='Attach-item-option attach-Protein'></div>
+               <div onClick={() => attachItemHandle(currentPlayer,pokemonId,"Potion")} className='Attach-item-option attach-Potion'></div>
+               <div onClick={() => attachItemHandle(currentPlayer,pokemonId,"Claw")} className='Attach-item-option attach-Claw'></div>
+               <div onClick={() => attachItemHandle(currentPlayer,pokemonId,"Mega")} className='Attach-item-option attach-Mega'></div>
+               <div onClick={() => attachItemHandle(currentPlayer,pokemonId,"None")} className='Attach-item-option attach-Remove'></div>
+               </div>
+                <button onClick={onClose} className='close-modal'>close</button>
             </div>
         </div>
     );

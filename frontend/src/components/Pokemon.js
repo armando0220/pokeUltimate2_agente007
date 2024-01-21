@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import Types from './Types';
 import ModalAttach from './modals/ModalAttach';
 
-const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex ,attached, onDelete , currentPlayer , onIncreaseLevel, onEvolvePokemon,onAttach}) => {
+const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex ,state,attached, onDelete , currentPlayer , onIncreaseLevel, onEvolvePokemon,onAttach,onChangeState}) => {
    
     const img_id = `img_${id}`;
     const level_id = `level_${id}`;
@@ -71,10 +71,16 @@ const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex 
         }
     };
 
+    const handleChangeState = ()=> {
+
+            onChangeState(currentPlayer.id, id);
+
+    }
+
 
     return (
         <div className="pokemon" id={box_id} >
-            <div className= "img_pokemon" id={img_id} style={{ backgroundImage: `url(${imageUrl})`}}> </div>
+            <div className={state === "Alive" ? "img_pokemon" : "img_pokemon_dead" }  id={img_id} style={{ backgroundImage: `url(${imageUrl})`}} onClick={()=>handleChangeState()}> </div>
             <div className= "level_total" id={level_id} onClick={handleIncreaseLevel}> 
             <h1 className="level_pokemon" > {level}</h1>
             {extra > 0 && <h1 className="level_extra"> + {extra} </h1>}

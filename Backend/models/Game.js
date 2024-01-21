@@ -18,10 +18,8 @@ class Game {
 
         if (this.players[this.currentTurn]) {
             this.players[this.currentTurn].endTurn();
+            this.players[this.currentTurn].isMyTurn = false;
             this.players[this.currentTurn].turnTime(this.players[this.currentTurn].timeSpent);
-            console.log("hours:" + this.players[this.currentTurn].hours);
-            console.log("minutes:" + this.players[this.currentTurn].minutes);
-            console.log("second:" + this.players[this.currentTurn].seconds);
                 }
 
         this.currentTurn = (this.currentTurn + 1) % this.players.length;
@@ -29,17 +27,29 @@ class Game {
 
         if (this.players[this.currentTurn]) {
             this.players[this.currentTurn].startTurn();
+            this.players[this.currentTurn].isMyTurn = true;
         }
     }
 
     previousTurn() {
         if (this.currentTurn === 0) {
+            this.players[this.currentTurn].coins -=1;
+            this.players[this.currentTurn].endTurn();
+            this.players[this.currentTurn].isMyTurn = false;
             this.currentTurn = this.players.length - 1;
+          
         } else {
             // De lo contrario, simplemente retrocede un turno
+            this.players[this.currentTurn].coins -=1;
+            this.players[this.currentTurn].endTurn();
+            this.players[this.currentTurn].isMyTurn = false;
             this.currentTurn -= 1;
         }
-        this.players[this.currentTurn].coins -= 1;
+        this.players[this.currentTurn].endTurn();
+        if (this.players[this.currentTurn]) {
+            this.players[this.currentTurn].startTurn();
+            this.players[this.currentTurn].isMyTurn = true;
+        }
     }
 
     nextPlayerView() {
@@ -84,6 +94,12 @@ class Game {
             }
             if (player.badge8 === true) {
                 player.points += 80;
+            }
+            if (player.badge9 === true) {
+                player.points += 100;
+            }
+            if (player.badge10 === true) {
+                player.points += 1000;
             }
     
             player.pokemons.forEach(pokemon => {

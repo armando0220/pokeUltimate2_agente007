@@ -5,6 +5,14 @@
     background-repeat: no-repeat;
     background-position: center;
 }
+.img_pokemon_listed_dead{
+    height: 10vh;
+    width: 11vw;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: brightness(20%);
+}
 
 .PokemonListed{
     display: flex;

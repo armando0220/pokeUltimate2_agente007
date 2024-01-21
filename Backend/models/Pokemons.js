@@ -13,7 +13,8 @@ class Pokemons {
         this.nextLevel = nextLevel;
         this.totalLevel = level;
         this.attach = "None";
-        this.state = "Normal";
+        this.status = "Normal";
+        this.state = "Alive";
         this.evolution = evolution;
         this.mega= mega;
     }
@@ -40,10 +41,17 @@ class Pokemons {
             this.totalLevel = this.level +this.extra;
         }
     }
-    changeState(state){
-        this.state = state;
+    setStatus(status){
+        this.status = status;
     }
-
+    setState(){
+        if(this.state === "Alive"){
+            this.state = "Dead";
+        }
+        else{
+            this.state = "Alive";
+        }
+    }
     
 
 

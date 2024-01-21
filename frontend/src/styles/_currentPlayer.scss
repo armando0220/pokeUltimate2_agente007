@@ -36,6 +36,12 @@
     color: rgb(199, 146, 2);
     width:5%;
 }
+.Money_CurrentPlayer:hover{
+    cursor: pointer;
+    transform: scale(1.5);
+}
+
+
 .MainPokemons_Player{
     display: flex;
     width: 100vw;
@@ -144,4 +150,26 @@ background-repeat: no-repeat;
 .NextTurnButton:hover{
     cursor: pointer;
     transform: scale(1.5);
+}
+
+.PrevTurnButton{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: rgb(3, 183, 72);
+    font-weight: bold;
+}
+.PrevTurnButton:hover{
+    cursor: pointer;
+    transform: scale(1.5);
+}
+
+.prevTurnImage{
+    background-image: url('../images/prevPlayer.png');
+    height: 5vh;
+    width: 3vw;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
 }

@@ -331,3 +331,25 @@ export const attachItem  = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 };
+
+export const changeState  = async (req, res) => {
+    console.log('attach item  ');
+    try {
+        const { playerId, pokemonId } = req.body;
+        const player = getPlayerById(playerId);
+        if (!player) {
+            return res.status(404).json({ message: 'Jugador no encontrado' });
+        }
+
+        
+        player.changeState(pokemonId);
+        console.log('Pokemon actualizado');
+        updateGameAndNotify();
+        // Aquí, lógica para actualizar el jugador en la base de datos con el nuevo Pokémon
+
+        res.status(200).json({ message: 'Pokemon updated', player });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+

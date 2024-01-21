@@ -1,6 +1,6 @@
 import PokemonListed from "./PokemonListed";
 const PlayerListed = ({player, totalPLayers}) => {
-    const badges = [player.badge1, player.badge2, player.badge3, player.badge4 , player.badge5 , player.badge6,player.badge7,player.badge8];
+    const badges = [player.badge1, player.badge2, player.badge3, player.badge4 , player.badge5 , player.badge6,player.badge7,player.badge8,player.badge9,player.badge10];
 
     const playerHeight = 100 / totalPLayers;
 
@@ -11,9 +11,10 @@ const PlayerListed = ({player, totalPLayers}) => {
 
     return (
         <div className="PlayerListedClass" style={playerStyle} >
-            <div className="isMyturn"></div>
+           
             <div className="Titles">
                 <div className="NamesAndPosition">
+                {player.isMyTurn && <div className="isMyturn"> </div>}
                     <div className="PlayerPosition">{player.position}.</div>
                     <div className="PlayerName">{player.name}</div>
                     <div className="PlayerPoints">{player.points} points</div>
@@ -34,7 +35,7 @@ const PlayerListed = ({player, totalPLayers}) => {
             </div>
             <div className="CoinsAndTime">
                 <div className="PlayerCoins">${player.coins}</div>
-                <div className="PlayerTime">{player.hours} : {player.minutes} : {player.seconds}   </div>
+                <div className="PlayerTime">{player.seconds} : {player.seconds} : {player.seconds}   </div>
             </div>
            
         </div>
