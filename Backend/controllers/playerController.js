@@ -353,3 +353,25 @@ export const changeState  = async (req, res) => {
     }
 };
 
+export const changeStatus  = async (req, res) => {
+    console.log('change Status');
+    try {
+        const { playerId, pokemonId,status } = req.body;
+        const player = getPlayerById(playerId);
+        console.log(player.name)
+        if (!player) {
+            return res.status(404).json({ message: 'Jugador no encontrado' });
+        }
+
+        
+        player.changeStatus(pokemonId,status);
+        console.log('Pokemon actualizado');
+        updateGameAndNotify();
+        // Aquí, lógica para actualizar el jugador en la base de datos con el nuevo Pokémon
+
+        res.status(200).json({ message: 'Pokemon updated', player });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+

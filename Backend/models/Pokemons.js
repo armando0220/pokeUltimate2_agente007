@@ -50,8 +50,10 @@ class Pokemons {
         }
         else{
             this.state = "Alive";
+            this.status = "Normal" ;
         }
     }
+   
     
 
 

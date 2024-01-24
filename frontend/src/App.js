@@ -296,6 +296,28 @@ const changeState = async (playerId ,pokemonId) => {
     }
 };
 
+const changeStatus = async (playerId ,pokemonId,status) => {
+    try {
+        const response = await fetch(`${SERVER_IP}/change-status`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ playerId, pokemonId,status}),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar monedas:', error);
+    }
+};
+
 
 const attachItem = async (playerId ,pokemonId,itemAttached) => {
     try {
@@ -372,7 +394,7 @@ return (
         <Routes>
             <Route path="/" element={<Game onStartGame={startGame} isGameStarted={isGameStarted} onContinueGame={continueGame}/>} />
             <Route path="/game" element={<Player currentPlayerTurn={game.players[game.currentTurn]} currentPlayerView={game.players[game.currentView]} AllPlayers={game.players}onNextTurn={nextTurn} onPrevTurn={prevTurn} onNextView={nextView} onPrevView={prevView} onAddPokemon={addPokemonToPlayer} onEvolvePokemon={evolvePokemon} onDeletePokemon={removePokemonToPlayer} onUpdateCoins={updateCoins} increaseLevel={increaseLevel} badgeWon={badgeWon} badgeLost={badgeLost}
-            onAttach={attachItem} game={game} onStartBattle={startBattle} onChangeState={changeState}/>} />
+            onAttach={attachItem} game={game} onStartBattle={startBattle} onChangeState={changeState} onChangeStatus={changeStatus}/>} />
             <Route path="/players" element={<AllPlayers />} />
    
         </Routes>

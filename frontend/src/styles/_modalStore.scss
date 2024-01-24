@@ -1,7 +1,7 @@
 .modal-store {
-    background-color: rgb(44, 32, 91);
+    background-color: rgb(59, 56, 67);
     color: rgb(208, 214, 238);
-    width: 40vw;
+    width: 35vw;
     height: 95vh;
     padding: 1.5rem;
     border-radius: 5px;
@@ -85,10 +85,10 @@ transform: scale(1.5);
     background-image: url("../images/store/escapeRope.png");
 }
 .img-MegaBracelet{
-    background-image: url("../images/store/bicycle.png");
+    background-image: url("../images/store/dinamax.png");
 }
 .img-Bicycle{
-    background-image: url("../images/store/bicycle.png");
+    background-image: url("../images/store/bike.png");
 }
 .img-MegaStone{
     background-image: url("../images/Megaevo.webp");
@@ -97,12 +97,12 @@ transform: scale(1.5);
     background-image: url("../images/store/pokeDoll.png");
 }
 .img-Dynamax{
-    background-image: url("../images/store/pokeDoll.png");
+    background-image: url("../images/store/dinamax.png");
 }
 .store-option-cost{
 position: absolute;
-right: 5%;
-color: rgb(230, 171, 7);
+right: 10%;
+color:rgb(65, 63, 69);
 width: 2vw;
 height: 3vh;
 background-size: contain;
@@ -111,7 +111,8 @@ background-repeat: no-repeat;
 display: flex;
 align-items: center;
 justify-content: center;
-font-size: 1.5rem;
+font-size: 1.3rem;
 font-weight: bold;
+background-image: url("../images/store/coinstore.png");
 }
 

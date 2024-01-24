@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import Types from './Types';
 import ModalAttach from './modals/ModalAttach';
 
-const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex ,state,attached, onDelete , currentPlayer , onIncreaseLevel, onEvolvePokemon,onAttach,onChangeState}) => {
+const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex ,state,status,attached, onDelete , currentPlayer , onIncreaseLevel, onEvolvePokemon,onAttach,onChangeState,onChangeStatus}) => {
    
     const img_id = `img_${id}`;
     const level_id = `level_${id}`;
@@ -72,10 +72,34 @@ const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex 
     };
 
     const handleChangeState = ()=> {
-
-            onChangeState(currentPlayer.id, id);
-
+         onChangeState(currentPlayer.id, id);
     }
+    const handleChangeStatus = ()=> {
+        if(status ==="Normal"){
+        onChangeStatus(currentPlayer.id, id, "Asleep");
+        }
+        else if(status ==="Asleep"){
+            onChangeStatus(currentPlayer.id, id, "Paralized");
+        }
+        else if(status ==="Paralized"){
+            onChangeStatus(currentPlayer.id, id, "Frozen");
+        }
+        else if(status ==="Frozen"){
+            onChangeStatus(currentPlayer.id, id, "Poisoned");
+        }
+        else if(status ==="Poisoned"){
+            onChangeStatus(currentPlayer.id, id, "Confused");
+        }
+        else if(status ==="Confused"){
+            onChangeStatus(currentPlayer.id, id, "Burned");
+        }
+        else if(status ==="Burned"){
+            onChangeStatus(currentPlayer.id, id, "Normal");
+        }
+        else {
+            onChangeStatus(currentPlayer.id, id, "Normal");
+        }
+   }
 
 
     return (
@@ -87,6 +111,7 @@ const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex 
             </div>
             {extra >= nextLevel && nextLevel !== 0 && <div className="button_evolve" onClick={handleEvolvePokemon}> </div>}
             <h1 className="name_pokemon" id={name_id}> {name}</h1>
+            <h1 className={`status_pokemon ${status}`} onClick={handleChangeStatus} >{status === 'Normal' ? status : ''} </h1>
             <div className="types_div"> 
             <Types Type={type1}  Clase={type1_class} type_id={type_id1}/>
             { type2_true === true && <Types Type={type2}  Clase={type2_class} type_id={type_id2}/>}

@@ -31,6 +31,19 @@
     align-items: center;
     display: flex;
 }
+.Points_CurrentPlayer{
+    font-size: 2.5rem;
+    color: rgb(134, 36, 167);
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    position: absolute;
+    left: 4%;
+    top: 8%;
+    width: 5%;
+
+
+}
 .Money_CurrentPlayer{
     font-size: 4rem;
     color: rgb(199, 146, 2);
@@ -113,21 +126,7 @@ background-repeat: no-repeat;
     transform: scale(1.5);
      }
 
-.Botom_PlayerView{
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    width: 100%;
-    
-}
 
-.Time_CurrentPlayer{
-    display: flex;
-    width: 30vw;
-    justify-content: flex-end;
-    padding-right: 1rem;
-    gap: 0.5rem;
-}
 
 .nextTurnImage{
     background-image: url('../images/nextPlayer.png');
@@ -172,4 +171,34 @@ background-repeat: no-repeat;
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
+}
+.Botom_PlayerView{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    
+}
+
+.Time_CurrentPlayer{
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 1rem;
+    gap: 0.5rem;
+    font-size: 2rem;
+    color: rgb(62, 88, 218);
+    
+}
+.Button-store{
+background-image: url("../images/mart.png");
+background-size: contain;
+background-position: center center; 
+background-repeat: no-repeat;
+width: 5vw;
+height: 8vh; 
+margin-left: 0rem;  
+}
+.Button-store:hover{
+    cursor:pointer;
+    transform: scale(1.5);
 }

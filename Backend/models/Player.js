@@ -136,6 +136,17 @@ class Player {
         console.log(pokemon);
     }
 
+    changeStatus(idPokemon,status){
+        console.log("Player function");
+        const pokemon = this.pokemons.find(pkmn => pkmn.id === idPokemon);
+        if (!pokemon) {
+            console.log('Pokémon no encontrado');
+            return;
+        }
+        pokemon.setStatus(status);
+        console.log("New status:" + pokemon.status);
+    }
+
     startTurn() {
         this.turnStartTime = Date.now(); // Guardar la hora de inicio del turno
     }

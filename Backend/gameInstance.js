@@ -15,6 +15,7 @@ export const initializeGame = () =>{
         new Player("P2","Kenny", 2),
         new Player("P3","Kampis", 3),
         new Player("P4","Tacho", 4),
+        new Player("P5","Mandito", 5),
  
     ];
 

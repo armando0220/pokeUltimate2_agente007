@@ -35,7 +35,7 @@ const PlayerListed = ({player, totalPLayers}) => {
             </div>
             <div className="CoinsAndTime">
                 <div className="PlayerCoins">${player.coins}</div>
-                <div className="PlayerTime">{player.seconds} : {player.seconds} : {player.seconds}   </div>
+                <div className="PlayerTime">{player.hours} : {player.minutes} : {player.seconds}   </div>
             </div>
            
         </div>

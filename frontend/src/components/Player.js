@@ -8,7 +8,7 @@ import ModalBattle from './modals/ModalBattle.js';
 
 
 
-const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,onPrevTurn,onNextView,onPrevView, onAddPokemon,onEvolvePokemon, onDeletePokemon ,onUpdateCoins ,increaseLevel ,badgeWon,badgeLost, onAttach,onStartBattle,onChangeState }) => {
+const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,onPrevTurn,onNextView,onPrevView, onAddPokemon,onEvolvePokemon, onDeletePokemon ,onUpdateCoins ,increaseLevel ,badgeWon,badgeLost, onAttach,onStartBattle,onChangeState, onChangeStatus}) => {
 
     const handleKeyDown = useCallback((event) => {
         switch(event.key) {
@@ -72,6 +72,8 @@ const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextT
         }
     };
 
+    
+
    
 
   
@@ -79,8 +81,10 @@ const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextT
     return (
         <div className="CurrentPlayerView">
             <div className="Title_pokeApp">
+            
             <div className='Position_CurrentPlayer'> #{currentPlayerView.position} </div>
             <div className='Name_CurrentPlayer'> {currentPlayerView.name}</div>
+            <div className='Points_CurrentPlayer'> {currentPlayerView.points}pts</div>
            
                 
            
@@ -116,13 +120,15 @@ const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextT
                          type1={pokemon.type1}
                          type2={pokemon.type2}  
                          pokedex={pokemon.pokedex}
+                         status={pokemon.status}
                          state={pokemon.state}
                          onDelete={onDeletePokemon}
                          currentPlayer={currentPlayerView} 
                          onIncreaseLevel={increaseLevel}
                          onEvolvePokemon={onEvolvePokemon} 
                          onAttach={onAttach}
-                         onChangeState={onChangeState}/>
+                         onChangeState={onChangeState}
+                         onChangeStatus={onChangeStatus}/>
                        
                     ))}
             {currentPlayerView.pokemons.length < 6 && <AddPokemon onAdd={onAddPokemon} currentPlayer={currentPlayerView} />}
@@ -157,7 +163,7 @@ const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextT
 
             <div className='Botom_PlayerView'> 
             <button onClick={handleOpenModalBattle} > Battle </button>
-            <button onClick={handleOpenModalStore}>Tienda</button>
+            <div onClick={handleOpenModalStore} className='Button-store'></div>
                 <div className='Time_CurrentPlayer'>
                     <h4> {currentPlayerView.hours}hrs</h4>
                     <h4> {currentPlayerView.minutes}min</h4>
