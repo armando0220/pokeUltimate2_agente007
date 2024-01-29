@@ -144,7 +144,7 @@ const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextT
    
             <ModalMonedas show={showModalCoins} onClose={handleCloseModalCoins} currentPlayer={currentPlayerView} onUpdateCoins={onUpdateCoins}/>
             <ModalTienda show={showModalStore} onClose={handleCloseModalStore} currentPlayer={currentPlayerView} onUpdateCoins={onUpdateCoins}/>
-           <ModalBattle show={showModalBattle} onClose={handleCloseModalBattle} game={game}/>
+           <ModalBattle show={showModalBattle} onClose={handleCloseModalBattle} game={game} setShowModalBattle={setShowModalBattle}/>
                         
 
         <div className='players_turns'>

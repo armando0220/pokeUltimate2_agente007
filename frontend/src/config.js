@@ -7,5 +7,9 @@ const SERVER_IP = 'http://192.168.0.35:3001';
 //MUDBLOOD 
 //const SERVER_IP = 'http://192.168.1.146:3001';
 
+//KAME HOUSE
+//const SERVER_IP = 'http://192.168.0.2:3001';
+
+
 
 export default SERVER_IP;

@@ -1,7 +1,7 @@
 import React from 'react';
 
 
-const SelectPokemonRival2 = ({ show, onClose,Rival,pokemonSelected}) => {
+const SelectPokemonRival2 = ({ show, onClose,setActiveModal, setRivalPokemon,Rival}) => {
 
 
 
@@ -9,24 +9,31 @@ const SelectPokemonRival2 = ({ show, onClose,Rival,pokemonSelected}) => {
         return null;
     }
 
+    const handleSelectRivalPokemon = (pokemon) => {
+        setRivalPokemon(pokemon);
+        console.log(pokemon.name);
+        setActiveModal('battle');
+    };
+
 
     return (
         <div className="modal-backdrop">
-            <div className="modal">
-               <div>Battle </div>
-
-                       <div>
-            {Rival.pokemons.map((pokemon) => {
-               // Verificar que no sea el jugador en turno
-                    return <button key={pokemon.id}>{pokemon.name}</button>;
-                
-               // No renderizar nada para el jugador en turno
-            })}
-        </div>
-
-                <button onClick={onClose}>close</button>
+        <div className="modal">
+            <div>Battle </div>
+            <div>
+                {Rival.pokemons.map((pokemon) => {
+                    return (
+                        <button key={pokemon.id} onClick={() => handleSelectRivalPokemon(pokemon)}>
+                            {pokemon.name}
+                        </button>
+                    );
+                })}
             </div>
+            <button onClick={onClose}>Close</button>
         </div>
+
+
+    </div>
     );
 };
 

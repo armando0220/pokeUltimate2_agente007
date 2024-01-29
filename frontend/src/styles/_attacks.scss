@@ -1,0 +1,51 @@
+.Attack{
+    display: flex;
+    width: 100%;
+    justify-content:flex-start;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.attack_type {
+    width: 6vw;
+    height: 6vh;
+    background-position: center center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.Attack_NORMAL{
+    background-image: url("../images/Types/NORMAL.png");}
+.Attack_BUG{
+    background-image: url("../images/Types/BUG.png");}
+.Attack_DARK{
+    background-image: url("../images/Types/DARK.png");}
+.Attack_DRAGON{
+    background-image: url("../images/Types/DRAGON.png");}
+.Attack_ELECTRIC{
+    background-image: url("../images/Types/ELECTRIC.png");}
+.Attack_FAIRY{
+    background-image: url("../images/Types/FAIRY.png");}
+.Attack_FIGHTING{
+    background-image: url("../images/Types/FIGHTING.png");}
+.Attack_FIRE{
+    background-image: url("../images/Types/FIRE.png");}
+.Attack_FLYING{
+    background-image: url("../images/Types/FLYING.png");}
+.Attack_GHOST{
+    background-image: url("../images/Types/GHOST.png");}
+.Attack_GRASS{
+    background-image: url("../images/Types/GRASS.png");}
+.Attack_GROUND{
+    background-image: url("../images/Types/GROUND.png");}
+.Attack_ICE{
+    background-image: url("../images/Types/ICE.png");}
+.Attack_POISON{
+    background-image: url("../images/Types/POISON.png");}
+.Attack_PSYCHIC{
+    background-image: url("../images/Types/PSYCHIC.png");}
+.Attack_ROCK{
+    background-image: url("../images/Types/ROCK.png");}
+.Attack_STEEL{
+    background-image: url("../images/Types/STEEL.png");}
+.Attack_WATER{
+    background-image: url("../images/Types/WATER.png");}

@@ -11,11 +11,11 @@ let game = new Game("xxx1");
 
 export const initializeGame = () =>{
     const players = [
-        new Player("P1","Mila", 1), 
-        new Player("P2","Kenny", 2),
-        new Player("P3","Kampis", 3),
-        new Player("P4","Tacho", 4),
-        new Player("P5","Mandito", 5),
+        new Player("P1","Kennys", 1), 
+        new Player("P2","Wuicho", 2),
+        new Player("P3","Doc", 3),
+        new Player("P4","Mila", 4),
+        
  
     ];
 

@@ -1,21 +1,18 @@
-import React , { useState } from 'react';
-import SelectPokemonRival2 from './SelectPokemonRival2';
+import React  from 'react';
 
-const SelectPokemonBattle1 = ({ show, onClose, CurrentPlayer,setActiveModal}) => {
 
-    const [showSelectRivalPokemon, setShowSelectRivalPokemon] = useState(false);
-    const [selectedPokemon, setSelectedPokemon] = useState(null);
+const SelectPokemonBattle1 = ({ show, onClose, CurrentPlayer,setActiveModal,setMyPokemon}) => {
+
+
   
 
-    const handleOpenSelectRivalPokemon = (pokemon) => {
-        setSelectedPokemon(pokemon);
-        setShowSelectRivalPokemon(true);
-        setActiveModal();
+    const handleSelectMyPokemon = (pokemon) => {
+        setMyPokemon(pokemon);
+        console.log(pokemon.name);
+        setActiveModal('selectPokemonRival');
     };
 
-    const handleCloseSelectRivalPokemon = () => {
-        setShowSelectRivalPokemon(false);
-    };
+   
 
     if (!show) {
         return null;
@@ -29,7 +26,7 @@ const SelectPokemonBattle1 = ({ show, onClose, CurrentPlayer,setActiveModal}) =>
                 <div>
                     {CurrentPlayer.pokemons.map((pokemon) => {
                         return (
-                            <button key={pokemon.id} onClick={() => handleOpenSelectRivalPokemon(pokemon)}>
+                            <button key={pokemon.id} onClick={() => handleSelectMyPokemon(pokemon)}>
                                 {pokemon.name}
                             </button>
                         );
@@ -38,14 +35,7 @@ const SelectPokemonBattle1 = ({ show, onClose, CurrentPlayer,setActiveModal}) =>
                 <button onClick={onClose}>Close</button>
             </div>
     
-            {showSelectRivalPokemon && (
-                <SelectPokemonRival2 
-                    show={true} 
-                    onClose={handleCloseSelectRivalPokemon} 
-                    Rival={Rival} 
-                    pokemonSelected={selectedPokemon} 
-                />
-            )}
+
         </div>
     );
             }
