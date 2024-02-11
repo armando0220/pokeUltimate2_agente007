@@ -3,12 +3,12 @@ import Pokemon from './Pokemon';
 import AddPokemon from './AddPokemon';
 import ModalMonedas from './modals/ModalMonedas.js';
 import ModalTienda from './modals/ModalTienda.js';
-import ModalBattle from './modals/ModalBattle.js';
 
 
 
 
-const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,onPrevTurn,onNextView,onPrevView, onAddPokemon,onEvolvePokemon, onDeletePokemon ,onUpdateCoins ,increaseLevel ,badgeWon,badgeLost, onAttach,onStartBattle,onChangeState, onChangeStatus}) => {
+
+const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,onPrevTurn,onNextView,onPrevView, onAddPokemon,onEvolvePokemon, onDeletePokemon ,onUpdateCoins ,increaseLevel ,badgeWon,badgeLost, onAttach,onStartBattle,onChangeState, onChangeStatus,wildBattle,finishWildPokemon,WildBattleState}) => {
 
     const handleKeyDown = useCallback((event) => {
         switch(event.key) {
@@ -33,10 +33,17 @@ const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextT
 
   
 
-
+    const [inputWildPokemon, setInputWildPokemon] = useState('');
+    const handleInputChange = (e) => {
+        setInputWildPokemon(e.target.value);
+      };
+      const handleButtonWildPokemon = () => {
+        wildBattle(inputWildPokemon);
+      };
+      
     const [showModalCoins, setShowModalCoins] = useState(false);
     const [showModalStore, setShowModalStore] = useState(false);
-    const [showModalBattle, setShowModalBattle] = useState(false);
+
 
     const handleOpenModalCoins = () => {
         setShowModalCoins(true);
@@ -50,13 +57,11 @@ const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextT
     const handleCloseModalStore = () => {
         setShowModalStore(false);
     };
-    const handleOpenModalBattle = () => {
-        setShowModalBattle(true);
-    };
+   
 
-    const handleCloseModalBattle = () => {
-        setShowModalBattle(false);
-    };
+   
+
+   
 
     const handleBadge = (num) => {
         const badgeNumber = `badge${num}`;
@@ -144,7 +149,7 @@ const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextT
    
             <ModalMonedas show={showModalCoins} onClose={handleCloseModalCoins} currentPlayer={currentPlayerView} onUpdateCoins={onUpdateCoins}/>
             <ModalTienda show={showModalStore} onClose={handleCloseModalStore} currentPlayer={currentPlayerView} onUpdateCoins={onUpdateCoins}/>
-           <ModalBattle show={showModalBattle} onClose={handleCloseModalBattle} game={game} setShowModalBattle={setShowModalBattle}/>
+          
                         
 
         <div className='players_turns'>
@@ -162,7 +167,13 @@ const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextT
             </div>
 
             <div className='Botom_PlayerView'> 
-            <button onClick={handleOpenModalBattle} > Battle </button>
+
+            <div className='WildPokemon_imput'>
+             <input type="text" value={inputWildPokemon} onChange={handleInputChange} />
+             <button onClick={handleButtonWildPokemon}>Wild Pokemon</button>
+            </div>
+
+            <button  > Battle </button>
             <div onClick={handleOpenModalStore} className='Button-store'></div>
                 <div className='Time_CurrentPlayer'>
                     <h4> {currentPlayerView.hours}hrs</h4>

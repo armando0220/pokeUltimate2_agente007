@@ -111,7 +111,7 @@ const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex 
             </div>
             {extra >= nextLevel && nextLevel !== 0 && <div className="button_evolve" onClick={handleEvolvePokemon}> </div>}
             <h1 className="name_pokemon" id={name_id}> {name}</h1>
-            <h1 className={`status_pokemon ${status}`} onClick={handleChangeStatus} >{status === 'Normal' ? status : ''} </h1>
+            <div className={`status_pokemon ${status}`} onClick={handleChangeStatus} ></div>
             <div className="types_div"> 
             <Types Type={type1}  Clase={type1_class} type_id={type_id1}/>
             { type2_true === true && <Types Type={type2}  Clase={type2_class} type_id={type_id2}/>}

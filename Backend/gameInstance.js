@@ -1,5 +1,6 @@
 import Game from "./models/Game.js";
 import Player from "./models/Player.js";
+import Rival from "./models/Rival.js";
 
 import { getIo } from "./socketIo.js"
 
@@ -11,15 +12,36 @@ let game = new Game("xxx1");
 
 export const initializeGame = () =>{
     const players = [
-        new Player("P1","Kennys", 1), 
-        new Player("P2","Wuicho", 2),
-        new Player("P3","Doc", 3),
-        new Player("P4","Mila", 4),
-        
- 
+        new Player("P1","Wuichenix", 1), 
+        new Player("P2","Mila", 2),
+        new Player("P3","T-800", 3),
+        new Player("P4","Kevin", 4),
+
     ];
 
     players.forEach(player => game.addPlayer(player)); 
+
+ 
+    const rivals = [
+    new Rival("Gym1","Brook"),
+    new Rival("Gym2","Misty"),
+    new Rival("Gym3","Surge"),
+    new Rival("Gym4","Erika"),
+    new Rival("Gym5","Koga"),
+    new Rival("Gym6","Sabrina"),
+    new Rival("Gym7","Blaine"),
+    new Rival("Gym8","Giovani"),
+    new Rival("Elite1","Agatha"),
+    new Rival("Elite2","Bruno"),
+    new Rival("Elite3","Lance"),
+    new Rival("Elite4","Lorelei"),
+    new Rival("Blue1","Blue"),
+    new Rival("Blue2","Blue"),
+    new Rival("Blue3","Blue"),
+    new Rival("Rocket","Rocket")
+    ];
+    rivals.forEach(rival => game.addRival(rival)); 
+    
     return game;   
 };
 
@@ -29,6 +51,10 @@ export const getGame = () => game;
 
 export const getPlayerById = (playerId) => {
     return game.players.find(player => player.id === playerId);
+};
+
+export const getRivalById = (rivalId) => {
+    return game.rivals.find(rival => rival.id === rivalId);
 };
 
 /*export const updateGameAndNotify = (newState) => {

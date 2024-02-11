@@ -15,6 +15,10 @@ const ModalStadium2 = ({ show, onClose,myPokemon,rivalPokemon,myAttack,rivalAtta
     const RivalPkm_type2_class = `type_${rivalPokemon.type2}`;
     const RivalPkm_type_id1 = `types_${rivalPokemon.id}_1`;
     const RivalPkm_type_id2 = `types_${rivalPokemon.id}_2`;
+
+    const getStatusClass = (status) => {
+        return `status_battle ${status} ${myStatus === status ? 'statusActive' : ''}`;
+    };
   
 
     const [myDice, setMyDice] = useState(0);
@@ -114,12 +118,12 @@ const ModalStadium2 = ({ show, onClose,myPokemon,rivalPokemon,myAttack,rivalAtta
         <div className='Pokemon-stadium2'>
             <div className='main-stadium2'>
             <div className='MyPokemon_status'>
-                <div className='status_battle Paralized' onClick={()=> handleMyStatus('Paralized')}></div>
-                <div className='status_battle Asleep' onClick={()=> handleMyStatus('Asleep')}></div>
-                <div className='status_battle Frozen' onClick={()=> handleMyStatus('Frozen')}></div>
-                <div className='status_battle Burned' onClick={()=> handleMyStatus('Burned')}></div>
-                <div className='status_battle Confused' onClick={()=> handleMyStatus('Confused')}></div>
-                <div className='status_battle Normal_status' onClick={()=> handleMyStatus('Normal')}>Normal</div>
+                <div className={getStatusClass('Paralized')} onClick={()=> handleMyStatus('Paralized')}></div>
+                <div className={getStatusClass('Asleep')} onClick={()=> handleMyStatus('Asleep')}></div>
+                <div className={getStatusClass('Frozen')} onClick={()=> handleMyStatus('Frozen')}></div>
+                <div className={getStatusClass('Burned')} onClick={()=> handleMyStatus('Burned')}></div>
+                <div className={getStatusClass('Confused')} onClick={()=> handleMyStatus('Confused')}></div>
+                <div className={getStatusClass('Normal')} onClick={()=> handleMyStatus('Normal')}>Normal</div>
             </div>
 
             <div className='MyPokemon'>

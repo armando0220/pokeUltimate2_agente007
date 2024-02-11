@@ -50,15 +50,15 @@ const ModalStadium = ({ show, onClose,myPokemon,rivalPokemon}) => {
     }
 
     function checkBonusType(Attack_type,PkmRival_type){
-        if (Attack_type === "NORMAL" && (PkmRival_type === "STEAL" || PkmRival_type === "GHOST" || PkmRival_type === "ROCK")) 
+        if (Attack_type === "NORMAL" && (PkmRival_type === "STEEL" || PkmRival_type === "GHOST" || PkmRival_type === "ROCK")) 
             return -2;
         if (Attack_type === "GRASS"){
             if (PkmRival_type === "GROUND" || PkmRival_type === "WATER" || PkmRival_type === "ROCK")
                 return 2;
-            if(PkmRival_type === "POISON" || PkmRival_type === "BUG" || PkmRival_type === "GRASS" || PkmRival_type === "FIRE" || PkmRival_type === "DRAGON" || PkmRival_type === "FLYING" || PkmRival_type === "STEAL")
+            if(PkmRival_type === "POISON" || PkmRival_type === "BUG" || PkmRival_type === "GRASS" || PkmRival_type === "FIRE" || PkmRival_type === "DRAGON" || PkmRival_type === "FLYING" || PkmRival_type === "STEEL")
                 return -2;}
         if (Attack_type === "FIRE"){
-            if (PkmRival_type === "ICE" || PkmRival_type === "GRASS" || PkmRival_type === "BUG" || PkmRival_type === "STEAL")
+            if (PkmRival_type === "ICE" || PkmRival_type === "GRASS" || PkmRival_type === "BUG" || PkmRival_type === "STEEL")
                 return 2;
             if (PkmRival_type === "ROCK" || PkmRival_type === "FIRE" || PkmRival_type === "WATER" || PkmRival_type === "DRAGON")
                 return -2;}
@@ -68,35 +68,35 @@ const ModalStadium = ({ show, onClose,myPokemon,rivalPokemon}) => {
             if (PkmRival_type === "WATER"  || PkmRival_type === "GRASS"  || PkmRival_type === "DRAGON")
                 return -2;}
         if (Attack_type === "FIGHTING"){
-            if (PkmRival_type === "NORMAL"  || PkmRival_type === "ROCK"  || PkmRival_type === "ICE"  || PkmRival_type === "DARK"  || PkmRival_type === "STEAL")
+            if (PkmRival_type === "NORMAL"  || PkmRival_type === "ROCK"  || PkmRival_type === "ICE"  || PkmRival_type === "DARK"  || PkmRival_type === "STEEL")
                 return 2;
             if (PkmRival_type === "FLYING"  || PkmRival_type === "POISON"  || PkmRival_type === "BUG"  || PkmRival_type === "PSYCHIC"  || PkmRival_type === "GHOST"  || PkmRival_type === "FAIRY")
                 return -2;}
         if (Attack_type === "FLYING"){
             if (PkmRival_type === "FIGHTING" || PkmRival_type === "BUG" || PkmRival_type === "GRASS")
                 return 2;
-            if (PkmRival_type === "ELECTRIC" || PkmRival_type === "ROCK" || PkmRival_type === "STEAL")
+            if (PkmRival_type === "ELECTRIC" || PkmRival_type === "ROCK" || PkmRival_type === "STEEL")
                 return -2;}
         if (Attack_type === "POISON"){
             if (PkmRival_type === "GRASS" || PkmRival_type === "FAIRY")
                 return 2;
-            if (PkmRival_type === "POISON" || PkmRival_type === "GROUND" || PkmRival_type === "ROCK" || PkmRival_type === "GHOST" || PkmRival_type === "STEAL")
+            if (PkmRival_type === "POISON" || PkmRival_type === "GROUND" || PkmRival_type === "ROCK" || PkmRival_type === "GHOST" || PkmRival_type === "STEEL")
                 return -2;}
         if (Attack_type === "GROUND"){
-            if (PkmRival_type === "POISON" || PkmRival_type === "ROCK" || PkmRival_type === "FIRE" || PkmRival_type === "ELECTRIC" || PkmRival_type === "STEAL")
+            if (PkmRival_type === "POISON" || PkmRival_type === "ROCK" || PkmRival_type === "FIRE" || PkmRival_type === "ELECTRIC" || PkmRival_type === "STEEL")
                 return 2;
             if (PkmRival_type === "FLYING" || PkmRival_type === "BUG" || PkmRival_type === "GRASS")
                 return -2;}
         if (Attack_type === "ROCK"){
             if (PkmRival_type === "FLYING" || PkmRival_type === "BUG" || PkmRival_type === "FIRE" || PkmRival_type === "ICE")
             return 2;
-            if (PkmRival_type === "FIGHTING" || PkmRival_type === "GROUND" || PkmRival_type === "STEAL")
+            if (PkmRival_type === "FIGHTING" || PkmRival_type === "GROUND" || PkmRival_type === "STEEL")
             return -2;}
     
         if (Attack_type === "BUG"){
             if (PkmRival_type === "GRASS" || PkmRival_type === "PSYCHIC" || PkmRival_type === "DARK")
                 return 2;
-            if (PkmRival_type === "FIGHTING" || PkmRival_type === "FLYING" || PkmRival_type === "GHOST" || PkmRival_type === "STEAL" || PkmRival_type === "POISON" || PkmRival_type === "FIRE" || PkmRival_type === "FAIRY")
+            if (PkmRival_type === "FIGHTING" || PkmRival_type === "FLYING" || PkmRival_type === "GHOST" || PkmRival_type === "STEEL" || PkmRival_type === "POISON" || PkmRival_type === "FIRE" || PkmRival_type === "FAIRY")
                 return -2;}
         if (Attack_type === "GHOST"){
             if (PkmRival_type === "GHOST" || PkmRival_type === "PSYCHIC")
@@ -113,19 +113,19 @@ const ModalStadium = ({ show, onClose,myPokemon,rivalPokemon}) => {
         if (Attack_type === "PSYCHIC"){
             if (PkmRival_type === "FIGHTING" || PkmRival_type === "POISON")
                 return 2;
-            if (PkmRival_type === "PSYCHIC" || PkmRival_type === "STEAL" || PkmRival_type === "DARK")
+            if (PkmRival_type === "PSYCHIC" || PkmRival_type === "STEEL" || PkmRival_type === "DARK")
                 return -2;}
     
         if (Attack_type === "ICE"){
             if (PkmRival_type === "FLYING" || PkmRival_type === "GROUND" || PkmRival_type === "GRASS" || PkmRival_type === "DRAGON")
                 return 2;
-            if (PkmRival_type === "FIRE" || PkmRival_type === "WATER" || PkmRival_type === "ICE" || PkmRival_type === "STEAL")
+            if (PkmRival_type === "FIRE" || PkmRival_type === "WATER" || PkmRival_type === "ICE" || PkmRival_type === "STEEL")
                 return -2;}
     
         if (Attack_type === "DRAGON"){
             if (PkmRival_type === "DRAGON")
                 return 2;
-            if (PkmRival_type === "STEAL" || PkmRival_type === "FAIRY")
+            if (PkmRival_type === "STEEL" || PkmRival_type === "FAIRY")
                 return -2;}
     
         if (Attack_type === "DARK"){
@@ -134,16 +134,16 @@ const ModalStadium = ({ show, onClose,myPokemon,rivalPokemon}) => {
             if (PkmRival_type === "FIGHTING" || PkmRival_type === "DARK" || PkmRival_type === "FAIRY")
                 return -2;}
     
-        if (Attack_type === "STEAL"){
+        if (Attack_type === "STEEL"){
             if (PkmRival_type === "ROCK" || PkmRival_type === "ICE" || PkmRival_type === "FAIRY")
                 return 2;
-            if (PkmRival_type === "FIRE" || PkmRival_type === "WATER" || PkmRival_type === "ELECTRIC" || PkmRival_type === "STEAL")
+            if (PkmRival_type === "FIRE" || PkmRival_type === "WATER" || PkmRival_type === "ELECTRIC" || PkmRival_type === "STEEL")
                 return -2;}
     
         if (Attack_type === "FAIRY"){
             if (PkmRival_type === "FIGHTING" || PkmRival_type === "DRAGON" || PkmRival_type === "DARK")
                 return 2;
-            if (PkmRival_type === "FIRE" || PkmRival_type === "POSION" || PkmRival_type === "STEAL")
+            if (PkmRival_type === "FIRE" || PkmRival_type === "POSION" || PkmRival_type === "STEEL")
                 return -2;}
         else{
             return 0;

@@ -3,14 +3,23 @@ class Game {
         this.id = id;
         this.round = 0;
         this.players = [];
+        this.rivals = [];
         this.time = 0;
         this.currentTurn = 0;
         this.currentView = 0;
+        this.battleOn = false;
+        this.CurrentRival ={};
+
+    
 
     }
 
     addPlayer(player) {
         this.players.push(player);
+        // Lógica adicional para agregar Pokémon
+    }
+    addRival(rival) {
+        this.rivals.push(rival);
         // Lógica adicional para agregar Pokémon
     }
 
@@ -125,7 +134,22 @@ class Game {
         });
     }
 
-    // Otros métodos...
+    async wildBattleOn(Pokemon) {
+        console.log('wildBattleON');
+       this.WildPokemon=Pokemon;
+       this.WildBattle=true;
+    }
+    endWildBattle(){
+        this.WildPokemon={};
+       this.WildBattle=false;
+    }
+
+    setRival(rival,team){
+        this.rival=rival;
+        this.rivalPokemons = team;
+    }
 }
+
+
 
 export default Game;

@@ -2,6 +2,7 @@
 import React, { useState ,useEffect} from 'react';
 import Game from './components/Game.js';
 import Player from './components/Player.js';
+import Stadium from './components/Stadium.js';
 import AllPlayers from './components/AllPlayers.js';
 import { io } from 'socket.io-client';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
@@ -385,6 +386,48 @@ const badgeLost = async (playerId ,numBadge) => {
     }
 };
 
+const wildBattle = async (pokemonId) => {
+    try {
+        console.log(pokemonId);
+        const response = await fetch(`${SERVER_IP}/wild-battle`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({pokemonId }),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar Pokémon:', error);
+    }
+};
+
+const finishWildPokemon = async () => {
+    try {
+        const response = await fetch(`${SERVER_IP}/finish-wild-battle`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error en la respuesta del servidor: ${response.status}`);
+        }
+
+        // Procesar la respuesta si es necesario
+    } catch (error) {
+        console.error('Error al avanzar al siguiente jugador:', error);
+    }
+};
+
 
 
 
@@ -394,8 +437,9 @@ return (
         <Routes>
             <Route path="/" element={<Game onStartGame={startGame} isGameStarted={isGameStarted} onContinueGame={continueGame}/>} />
             <Route path="/game" element={<Player currentPlayerTurn={game.players[game.currentTurn]} currentPlayerView={game.players[game.currentView]} AllPlayers={game.players}onNextTurn={nextTurn} onPrevTurn={prevTurn} onNextView={nextView} onPrevView={prevView} onAddPokemon={addPokemonToPlayer} onEvolvePokemon={evolvePokemon} onDeletePokemon={removePokemonToPlayer} onUpdateCoins={updateCoins} increaseLevel={increaseLevel} badgeWon={badgeWon} badgeLost={badgeLost}
-            onAttach={attachItem} game={game} onStartBattle={startBattle} onChangeState={changeState} onChangeStatus={changeStatus}/>} />
+            onAttach={attachItem} game={game} onStartBattle={startBattle} onChangeState={changeState} onChangeStatus={changeStatus} wildBattle={wildBattle} finishWildPokemon={finishWildPokemon} WildBattleState={game.wildBattle}/>} />
             <Route path="/players" element={<AllPlayers />} />
+            <Route path="/battle" element={ <Stadium game={game} player={game.players[game.currentTurn]} rival={game.players[game.currentTurn +1]} />} />
    
         </Routes>
     </Router>
