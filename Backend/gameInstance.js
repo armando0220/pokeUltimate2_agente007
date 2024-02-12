@@ -31,14 +31,15 @@ export const initializeGame = () =>{
     new Rival("Gym6","Sabrina"),
     new Rival("Gym7","Blaine"),
     new Rival("Gym8","Giovani"),
+    new Rival("Rival","Wild Pokemon"),
     new Rival("Elite1","Agatha"),
     new Rival("Elite2","Bruno"),
-    new Rival("Elite3","Lance"),
-    new Rival("Elite4","Lorelei"),
+    new Rival("Elite3","Lorelei"),
+    new Rival("Elite4","Lance"),
     new Rival("Blue1","Blue"),
     new Rival("Blue2","Blue"),
     new Rival("Blue3","Blue"),
-    new Rival("Rocket","Rocket")
+
     ];
     rivals.forEach(rival => game.addRival(rival)); 
     
@@ -53,10 +54,9 @@ export const getPlayerById = (playerId) => {
     return game.players.find(player => player.id === playerId);
 };
 
-export const getRivalById = (rivalId) => {
+export const getRivalrById = (rivalId) => {
     return game.rivals.find(rival => rival.id === rivalId);
 };
-
 /*export const updateGameAndNotify = (newState) => {
     // Actualiza solo las propiedades del juego
     for (const key in newState) {

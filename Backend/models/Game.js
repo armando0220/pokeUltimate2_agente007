@@ -134,10 +134,10 @@ class Game {
         });
     }
 
-    async wildBattleOn(Pokemon) {
+    wildBattleOn(Rival) {
         console.log('wildBattleON');
-       this.WildPokemon=Pokemon;
-       this.WildBattle=true;
+        this.CurrentRival =Rival;
+        console.log('Rival added');
     }
     endWildBattle(){
         this.WildPokemon={};

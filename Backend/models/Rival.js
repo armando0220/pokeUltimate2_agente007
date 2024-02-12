@@ -8,8 +8,20 @@ class Rival {
     }
 
     addPokemon(pokemon) {
-        this.pokemons.push(pokemon);
-   
+        this.pokemons = [];
+        this.pokemons[0]=pokemon;
+    }
+    add2Pokemon(pokemon1,pokemon2) {
+        console.log("Adding 2Pokemon");
+        console.log("pokemon1:" + pokemon1.name);
+        console.log("pokemon2:" + pokemon2.name);
+       
+        this.pokemons = [];
+        this.pokemons.push(pokemon1);
+        this.pokemons.push(pokemon2);
+        console.log("this Pokemons");
+        console.log( this.pokemons);
+        
     }
 }
 

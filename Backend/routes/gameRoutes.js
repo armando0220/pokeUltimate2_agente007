@@ -1,6 +1,6 @@
 import { Router } from 'express';
 const router = Router();
-import { nextTurn,prevTurn,nextPlayerView,prevPlayerView ,startGame, continueGame,startBattle,wildBattle,finishWildBattle} from '../controllers/gameController.js';
+import { nextTurn,prevTurn,nextPlayerView,prevPlayerView ,startGame, continueGame,wildBattle,playerBattle,leaderBattle} from '../controllers/gameController.js';
 import { addPokemonToPlayer,addPokemonScanned, removePokemonToPlayer, updateCoins,badgeWon,badgeLost,addPoints,changePosition ,increaseLevel,evolvePokemon,attachItem,changeState,changeStatus} from '../controllers/playerController.js';
 
 // Ruta para crear un nuevo juego
@@ -10,9 +10,6 @@ router.post('/prev-turn', prevTurn);
 router.post('/next-view', nextPlayerView);
 router.post('/prev-view', prevPlayerView);
 router.post('/start-game', startGame);
-router.post('/start-battle', startBattle);
-router.post('/wild-battle', wildBattle);
-router.post('/finish-wild-battle', finishWildBattle);
 router.post('/continue-game', continueGame);
 router.post('/add-pokemon', addPokemonToPlayer);
 router.post('/scan-pokemon', addPokemonScanned);
@@ -27,6 +24,9 @@ router.post('/evolve-pokemon',evolvePokemon);
 router.post('/attach-item',attachItem);
 router.post('/change-state',changeState);
 router.post('/change-status',changeStatus);
+router.post('/wild-battle',wildBattle);
+router.post('/player-battle',playerBattle);
+router.post('/leader-battle',leaderBattle);
 
 
 

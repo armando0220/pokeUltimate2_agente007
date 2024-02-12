@@ -1,0 +1,116 @@
+.Modal-battles{
+    width: 80vw;
+    height: 90vh;
+    background-image: url("../images/pokefondo.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.Players-to-battle{
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-top: 1rem;
+}
+.Leaders-to-battle{
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-top: 8rem;
+}
+.Elite-to-battle{
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-top: 8rem;
+}
+.Special-to-battle{
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-top: 8rem;
+}
+.close-blattle-modal{
+    width: 6%;
+    height: 4vh;
+    display: flex;
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(78, 64, 234);
+    color: aliceblue;
+    border-radius: 35px;
+    bottom: 8%;
+    right: 13%;
+}.close-blattle-modal:hover{
+    cursor: pointer;
+    transform: scale(1.5);
+    background-color: rgb(234, 78, 64);
+}
+
+.Leader,.Elite{
+    width: 8%;
+    height: 15vh;
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+.Leader:hover,.Elite:hover{
+    cursor: pointer;
+    transform: scale(1.5);
+}
+
+.leader1{
+    background-image: url("../images/gymsCards/Brock.png");
+}
+.leader2{
+    background-image: url("../images/gymsCards/Misty.png");
+}
+.leader3{
+    background-image: url("../images/gymsCards/Surge.png");
+}
+.leader4{
+    background-image: url("../images/gymsCards/Erika.png");
+}
+.leader5{
+    background-image: url("../images/gymsCards/Koga.png");
+}
+.leader6{
+    background-image: url("../images/gymsCards/Sabrina.png");
+}
+.leader7{
+    background-image: url("../images/gymsCards/Blaine.png");
+}
+.leader8{
+    background-image: url("../images/gymsCards/Giovanni.png");
+}
+.Elite1{
+    background-image: url("../images/gymsCards/Agatha.png");
+}
+.Elite2{
+    background-image: url("../images/gymsCards/Bruno.png");
+}
+.Elite3{
+    background-image: url("../images/gymsCards/Lorelei.png");
+}
+.Elite4{
+    background-image: url("../images/gymsCards/Lance.png");
+}
+.Blue1{
+    background-image: url("../images/gymsCards/Blue1.png");
+}
+.Blue2{
+    background-image: url("../images/gymsCards/Blue2.png");
+}
+.Blue3{
+    background-image: url("../images/gymsCards/Blue3.png");
+}
+.Rocket{
+    background-image: url("../images/gymsCards/Rocket.png");
+}

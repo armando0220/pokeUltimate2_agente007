@@ -34,15 +34,15 @@ async function  getAttack(idAttack,db){
 
 
 }
-export const addPokemonToRival = async (playerId, pokemonId) => {
+export const addPokemonToRival = async (Rivalid, pokemonId) => {
     try {
         const db = await openDb();
 
 
         // Obtener el jugador por su ID
-        const player = getRivalById(playerId);
-        console.log('player ' + player);
-        if (!player) {
+        const rival = await getRivalById(Rivalid);
+        console.log('Rival ' + rival.name);
+        if (!rival) {
             return ( 'Jugador no encontrado' );
         }
 
@@ -63,7 +63,7 @@ export const addPokemonToRival = async (playerId, pokemonId) => {
             return ('Pokémon no encontrado' );
         }
 
-        const uniqueId = player.name + '_' + pokemonData.POKEDEX + '_' + player.totalPokemons;
+        const uniqueId =  pokemonData.POKEDEX ;
         // Crear una instancia de Pokémon
         const pokemon = new Pokemons(
             uniqueId,
@@ -84,8 +84,8 @@ export const addPokemonToRival = async (playerId, pokemonId) => {
         // Esta parte dependerá de cómo estás almacenando y manejando los datos de los jugadores
       
 
-        player.addPokemon(pokemon);
-        console.log(player.name + ' ha agreago al pokemon ' + pokemon.name );
+        rival.addPokemon(pokemon);
+        console.log(rival.name + ' ha agreago al pokemon ' + rival.name );
         console.log(pokemon);
         updateGameAndNotify();
         // Aquí, lógica para actualizar el jugador en la base de datos con el nuevo Pokémon

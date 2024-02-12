@@ -2,7 +2,7 @@ import sqlite3 from 'sqlite3';
 import { open } from 'sqlite';
 import Pokemons from '../models/Pokemons.js';
 import Attacks from '../models/Attacks.js';
-import { getGame ,getPlayerById,updateGameAndNotify,getRivalById } from '../gameInstance.js';
+import { getGame ,getPlayerById,updateGameAndNotify } from '../gameInstance.js';
 
 // Función para abrir la base de datos
 async function openDb() {
