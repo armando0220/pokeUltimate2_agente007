@@ -8,11 +8,11 @@ import { Server as SocketIOServer } from 'socket.io';
 import { init as initSocketIo } from './socketIo.js';
 
 //IP MILA
-const SERVER_IP = 'http://192.168.0.35:3000';
+//const SERVER_IP = 'http://192.168.0.35:3000';
 //IP TACHO
 //const SERVER_IP = 'http://192.168.68.115:3000';
 //Mudblood
-//const SERVER_IP = 'http://192.168.0.2:3000';
+const SERVER_IP = 'http://192.168.1.146:3000';
 //Tachomodem
 //const SERVER_IP = 'http://192.168.0.2:3000';
 
