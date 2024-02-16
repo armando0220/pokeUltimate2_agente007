@@ -60,3 +60,45 @@ transform: scale(1.5);
     width: 3vw;
     height: 2vh;
 }
+
+.TM-attack{
+    width: 3vw;
+    height: 3vh;
+    margin-top: .5rem;
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+.TM-attack:hover{
+    cursor: pointer;
+    transform: scale(1.5);
+}
+.Type-TM{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 90%;
+}
+.Attach-TM-options{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.Level-TM-options{
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-top: 1rem;
+}
+.TM-Level{
+    color: rgb(237, 227, 241);
+    font-size: 1.5rem;
+}
+.TM-Level:hover{
+    cursor: pointer;
+    transform: scale(1.5);
+    color: coral;
+}

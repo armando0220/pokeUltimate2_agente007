@@ -126,6 +126,16 @@ class Player {
         console.log(pokemon);
     }
 
+    attachTM(idPokemon, Attack){
+        const pokemon = this.pokemons.find(pkmn => pkmn.id === idPokemon);
+        if (!pokemon) {
+            console.log('Pokémon no encontrado');
+            return;
+        }
+        pokemon.addTM(Attack);
+        console.log(pokemon);
+    }
+
     changeState(idPokemon){
         const pokemon = this.pokemons.find(pkmn => pkmn.id === idPokemon);
         if (!pokemon) {

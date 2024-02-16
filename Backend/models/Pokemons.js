@@ -29,7 +29,15 @@ class Pokemons {
         this.attack3 = attack3;
     }
     addAttach(itemAttached) {
+        this.attack3.name = "NONE";
+        this.attack3.id = "000";
         this.attach = itemAttached;
+    }
+
+    addTM(TM) {
+        this.attack3 = TM;
+        this.attach = "MT"
+        console.log("TM attached");
     }
     addExtra(){
         if(this.extra > 5){

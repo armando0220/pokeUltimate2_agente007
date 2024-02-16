@@ -57,144 +57,216 @@ const Stadium = ({player,rival}) => {
     
   
 
-    function checkBonusType(Attack_type,PkmRival_type){
-        if (Attack_type === "NORMAL" && (PkmRival_type === "STEEL" || PkmRival_type === "GHOST" || PkmRival_type === "ROCK")) 
+    async function checkBonusType(Attack_type, PkmRival_type) {
+        console.log("Attack-Type: " + Attack_type);
+        console.log("Rival-pkm-Type: " + PkmRival_type);
+        if (Attack_type.includes("NORMAL") && (PkmRival_type.includes("STEEL") || PkmRival_type.includes("GHOST") || PkmRival_type.includes("ROCK")))
             return -2;
-        if (Attack_type === "GRASS"){
-            if (PkmRival_type === "GROUND" || PkmRival_type === "WATER" || PkmRival_type === "ROCK")
+        else if (Attack_type.includes("GRASS")) {
+            if (PkmRival_type.includes("GROUND") || PkmRival_type.includes("WATER") || PkmRival_type.includes("ROCK"))
                 return 2;
-            if(PkmRival_type === "POISON" || PkmRival_type === "BUG" || PkmRival_type === "GRASS" || PkmRival_type === "FIRE" || PkmRival_type === "DRAGON" || PkmRival_type === "FLYING" || PkmRival_type === "STEEL")
-                return -2;}
-        if (Attack_type === "FIRE"){
-            if (PkmRival_type === "ICE" || PkmRival_type === "GRASS" || PkmRival_type === "BUG" || PkmRival_type === "STEEL")
+            else if(PkmRival_type.includes("POISON") || PkmRival_type.includes("BUG") || PkmRival_type.includes("GRASS") || PkmRival_type.includes("FIRE") || PkmRival_type.includes("DRAGON") || PkmRival_type.includes("FLYING") || PkmRival_type.includes("STEEL"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("FIRE")) {
+            if (PkmRival_type.includes("ICE") || PkmRival_type.includes("GRASS") || PkmRival_type.includes("BUG") || PkmRival_type.includes("STEEL"))
                 return 2;
-            if (PkmRival_type === "ROCK" || PkmRival_type === "FIRE" || PkmRival_type === "WATER" || PkmRival_type === "DRAGON")
-                return -2;}
-        if (Attack_type === "WATER"){
-            if (PkmRival_type === "GROUND" ||  PkmRival_type === "ROCK" ||  PkmRival_type === "FIRE")
+            else if (PkmRival_type.includes("ROCK") || PkmRival_type.includes("FIRE") || PkmRival_type.includes("WATER") || PkmRival_type.includes("DRAGON"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("WATER")) {
+            if (PkmRival_type.includes("GROUND") || PkmRival_type.includes("ROCK") || PkmRival_type.includes("FIRE"))
                 return 2;
-            if (PkmRival_type === "WATER"  || PkmRival_type === "GRASS"  || PkmRival_type === "DRAGON")
-                return -2;}
-        if (Attack_type === "FIGHTING"){
-            if (PkmRival_type === "NORMAL"  || PkmRival_type === "ROCK"  || PkmRival_type === "ICE"  || PkmRival_type === "DARK"  || PkmRival_type === "STEEL")
+            else if (PkmRival_type.includes("WATER") || PkmRival_type.includes("GRASS") || PkmRival_type.includes("DRAGON"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("FIGHTING")) {
+            if (PkmRival_type.includes("NORMAL") || PkmRival_type.includes("ROCK") || PkmRival_type.includes("ICE") || PkmRival_type.includes("DARK") || PkmRival_type.includes("STEEL"))
                 return 2;
-            if (PkmRival_type === "FLYING"  || PkmRival_type === "POISON"  || PkmRival_type === "BUG"  || PkmRival_type === "PSYCHIC"  || PkmRival_type === "GHOST"  || PkmRival_type === "FAIRY")
-                return -2;}
-        if (Attack_type === "FLYING"){
-            if (PkmRival_type === "FIGHTING" || PkmRival_type === "BUG" || PkmRival_type === "GRASS")
+            else if(PkmRival_type.includes("FLYING") || PkmRival_type.includes("POISON") || PkmRival_type.includes("BUG") || PkmRival_type.includes("PSYCHIC") || PkmRival_type.includes("GHOST") || PkmRival_type.includes("FAIRY"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("FLYING")) {
+            if (PkmRival_type.includes("FIGHTING") || PkmRival_type.includes("BUG") || PkmRival_type.includes("GRASS"))
                 return 2;
-            if (PkmRival_type === "ELECTRIC" || PkmRival_type === "ROCK" || PkmRival_type === "STEEL")
-                return -2;}
-        if (Attack_type === "POISON"){
-            if (PkmRival_type === "GRASS" || PkmRival_type === "FAIRY")
+            else if(PkmRival_type.includes("ELECTRIC") || PkmRival_type.includes("ROCK") || PkmRival_type.includes("STEEL"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("POISON")) {
+            if (PkmRival_type.includes("GRASS") || PkmRival_type.includes("FAIRY"))
                 return 2;
-            if (PkmRival_type === "POISON" || PkmRival_type === "GROUND" || PkmRival_type === "ROCK" || PkmRival_type === "GHOST" || PkmRival_type === "STEEL")
-                return -2;}
-        if (Attack_type === "GROUND"){
-            if (PkmRival_type === "POISON" || PkmRival_type === "ROCK" || PkmRival_type === "FIRE" || PkmRival_type === "ELECTRIC" || PkmRival_type === "STEEL")
+            else if (PkmRival_type.includes("POISON") || PkmRival_type.includes("GROUND") || PkmRival_type.includes("ROCK") || PkmRival_type.includes("GHOST") || PkmRival_type.includes("STEEL"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("GROUND")) {
+            if (PkmRival_type.includes("POISON") || PkmRival_type.includes("ROCK") || PkmRival_type.includes("FIRE") || PkmRival_type.includes("ELECTRIC") || PkmRival_type.includes("STEEL"))
                 return 2;
-            if (PkmRival_type === "FLYING" || PkmRival_type === "BUG" || PkmRival_type === "GRASS")
-                return -2;}
-        if (Attack_type === "ROCK"){
-            if (PkmRival_type === "FLYING" || PkmRival_type === "BUG" || PkmRival_type === "FIRE" || PkmRival_type === "ICE")
-            return 2;
-            if (PkmRival_type === "FIGHTING" || PkmRival_type === "GROUND" || PkmRival_type === "STEEL")
-            return -2;}
-    
-        if (Attack_type === "BUG"){
-            if (PkmRival_type === "GRASS" || PkmRival_type === "PSYCHIC" || PkmRival_type === "DARK")
+            else if (PkmRival_type.includes("FLYING") || PkmRival_type.includes("BUG") || PkmRival_type.includes("GRASS"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("ROCK")) {
+            if (PkmRival_type.includes("FLYING") || PkmRival_type.includes("BUG") || PkmRival_type.includes("FIRE") || PkmRival_type.includes("ICE"))
                 return 2;
-            if (PkmRival_type === "FIGHTING" || PkmRival_type === "FLYING" || PkmRival_type === "GHOST" || PkmRival_type === "STEEL" || PkmRival_type === "POISON" || PkmRival_type === "FIRE" || PkmRival_type === "FAIRY")
-                return -2;}
-        if (Attack_type === "GHOST"){
-            if (PkmRival_type === "GHOST" || PkmRival_type === "PSYCHIC")
+            else if (PkmRival_type.includes("FIGHTING") || PkmRival_type.includes("GROUND") || PkmRival_type.includes("STEEL"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("BUG")) {
+            if (PkmRival_type.includes("GRASS") || PkmRival_type.includes("PSYCHIC") || PkmRival_type.includes("DARK"))
                 return 2;
-            if (PkmRival_type === "NORMAL" || PkmRival_type === "DARK")
-                return -2;}
-    
-        if (Attack_type === "ELECTRIC"){
-            if (PkmRival_type === "FLYING" || PkmRival_type === "WATER")
+            else if (PkmRival_type.includes("FIGHTING") || PkmRival_type.includes("FLYING") || PkmRival_type.includes("GHOST") || PkmRival_type.includes("STEEL") || PkmRival_type.includes("POISON") || PkmRival_type.includes("FIRE") || PkmRival_type.includes("FAIRY"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("GHOST")) {
+            if (PkmRival_type.includes("GHOST") || PkmRival_type.includes("PSYCHIC"))
                 return 2;
-            if (PkmRival_type === "GROUND" || PkmRival_type === "GRASS" || PkmRival_type === "ELECTRIC" || PkmRival_type === "DRAGON")
-                return -2;}
-    
-        if (Attack_type === "PSYCHIC"){
-            if (PkmRival_type === "FIGHTING" || PkmRival_type === "POISON")
+            else if(PkmRival_type.includes("NORMAL") || PkmRival_type.includes("DARK"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("ELECTRIC")) {
+            if (PkmRival_type.includes("FLYING") || PkmRival_type.includes("WATER"))
                 return 2;
-            if (PkmRival_type === "PSYCHIC" || PkmRival_type === "STEEL" || PkmRival_type === "DARK")
-                return -2;}
-    
-        if (Attack_type === "ICE"){
-            if (PkmRival_type === "FLYING" || PkmRival_type === "GROUND" || PkmRival_type === "GRASS" || PkmRival_type === "DRAGON")
+            else if (PkmRival_type.includes("GROUND") || PkmRival_type.includes("GRASS") || PkmRival_type.includes("ELECTRIC") || PkmRival_type.includes("DRAGON"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("PSYCHIC")) {
+            if (PkmRival_type.includes("FIGHTING") || PkmRival_type.includes("POISON"))
                 return 2;
-            if (PkmRival_type === "FIRE" || PkmRival_type === "WATER" || PkmRival_type === "ICE" || PkmRival_type === "STEEL")
-                return -2;}
-    
-        if (Attack_type === "DRAGON"){
-            if (PkmRival_type === "DRAGON")
+            else if (PkmRival_type.includes("PSYCHIC") || PkmRival_type.includes("STEEL") || PkmRival_type.includes("DARK"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("ICE")) {
+            if (PkmRival_type.includes("FLYING") || PkmRival_type.includes("GROUND") || PkmRival_type.includes("GRASS") || PkmRival_type.includes("DRAGON"))
                 return 2;
-            if (PkmRival_type === "STEEL" || PkmRival_type === "FAIRY")
-                return -2;}
-    
-        if (Attack_type === "DARK"){
-            if (PkmRival_type === "GHOST" || PkmRival_type === "PSYCHIC")
+            else if (PkmRival_type.includes("FIRE") || PkmRival_type.includes("WATER") || PkmRival_type.includes("ICE") || PkmRival_type.includes("STEEL"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("DRAGON")) {
+            if (PkmRival_type.includes("DRAGON"))
                 return 2;
-            if (PkmRival_type === "FIGHTING" || PkmRival_type === "DARK" || PkmRival_type === "FAIRY")
-                return -2;}
-    
-        if (Attack_type === "STEEL"){
-            if (PkmRival_type === "ROCK" || PkmRival_type === "ICE" || PkmRival_type === "FAIRY")
+            else if (PkmRival_type.includes("STEEL") || PkmRival_type.includes("FAIRY"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("DARK")) {
+            if (PkmRival_type.includes("GHOST") || PkmRival_type.includes("PSYCHIC"))
                 return 2;
-            if (PkmRival_type === "FIRE" || PkmRival_type === "WATER" || PkmRival_type === "ELECTRIC" || PkmRival_type === "STEEL")
-                return -2;}
-    
-        if (Attack_type === "FAIRY"){
-            if (PkmRival_type === "FIGHTING" || PkmRival_type === "DRAGON" || PkmRival_type === "DARK")
+            else if(PkmRival_type.includes("FIGHTING") || PkmRival_type.includes("DARK") || PkmRival_type.includes("FAIRY"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("STEEL")) {
+            if (PkmRival_type.includes("ROCK") || PkmRival_type.includes("ICE") || PkmRival_type.includes("FAIRY"))
                 return 2;
-            if (PkmRival_type === "FIRE" || PkmRival_type === "POSION" || PkmRival_type === "STEEL")
-                return -2;}
-        else{
+            else if (PkmRival_type.includes("FIRE") || PkmRival_type.includes("WATER") || PkmRival_type.includes("ELECTRIC") || PkmRival_type.includes("STEEL"))
+                return -2;
+            else 
+                    return 0;
+        } else if (Attack_type.includes("FAIRY")) {
+            if (PkmRival_type.includes("FIGHTING") || PkmRival_type.includes("DRAGON") || PkmRival_type.includes("DARK"))
+                return 2;
+            else if (PkmRival_type.includes("FIRE") || PkmRival_type.includes("POSION") || PkmRival_type.includes("STEEL"))
+                return -2;
+            else 
+                    return 0;
+                
+        } else {
             return 0;
         }
-    
     }
-    function calculateBonus(myPokemon,rivalPokemon){
+    
+
+    async function calculateBonus(myPokemon,rivalPokemon){
         let aux =0
         let aux2 =0
-        aux= checkBonusType(myPokemon.attack1.type, rivalPokemon.type1);
-        aux2= checkBonusType(myPokemon.attack1.type, rivalPokemon.type2)
+        console.log("My pokemon BONUS");
+        console.log("Rival type: " + rivalPokemon.type1);
+        console.log("ATK1 type: " + myPokemon.attack1.type);
+        console.log("ATK2 type: " + myPokemon.attack2.type);
+
+        aux= await checkBonusType(myPokemon.attack1.type, rivalPokemon.type1);
+        if(rivalPokemon.type2 !== null && rivalPokemon.type2 !== "NONE" ){
+            aux2= await checkBonusType(myPokemon.attack1.type, rivalPokemon.type2)
+        }
+        else{
+            aux2=0;
+        }
+        
         console.log ('Atk1 aux1: ' + aux);
         console.log ('Atk1 aux2: ' + aux2);
         setMyBonusAttack1(aux+ aux2);
         console.log (' MyBonusAttack1: ' +  MyBonusAttack1);
-        aux= checkBonusType(myPokemon.attack2.type, rivalPokemon.type1);
-        aux2= checkBonusType(myPokemon.attack2.type, rivalPokemon.type2);
+        aux= await checkBonusType(myPokemon.attack2.type, rivalPokemon.type1);
+        if(rivalPokemon.type2 !== null && rivalPokemon.type2 !== "NONE" ){
+            aux2= await checkBonusType(myPokemon.attack2.type, rivalPokemon.type2);
+        }
+        else{
+            aux2=0;
+        }
         console.log ('Atk2 aux1: ' + aux);
         console.log ('Atk2 aux2: ' + aux2);
         setMyBonusAttack2(aux + aux2);
         console.log (' MyBonusAttack2: ' +  MyBonusAttack2);
-        aux= checkBonusType(myPokemon.attack3.type, rivalPokemon.type1);
-        aux2= checkBonusType(myPokemon.attack3.type, rivalPokemon.type2);
+        aux=  await checkBonusType(myPokemon.attack3.type, rivalPokemon.type1);
+        if(rivalPokemon.type2 !== null && rivalPokemon.type2 !== "NONE" ){
+        aux2=  await checkBonusType(myPokemon.attack3.type, rivalPokemon.type2);
+        }
+        else{
+        aux2=0;
+        }
         console.log ('Atk2 aux1: ' + aux);
         console.log ('Atk2 aux2: ' + aux2);
         setMyBonusAttack3(aux + aux2);
         console.log (' MyBonusAttack3: ' +  MyBonusAttack3);
 
+        console.log("Rival BONUS");
+        
+        console.log("My pokemon type: " + myPokemon.type1);
+        console.log("ATK1 type: " + rivalPokemon.attack1.type);
+        console.log("ATK2 type: " + rivalPokemon.attack2.type);
 
-        aux= checkBonusType(rivalPokemon.attack1.type, myPokemon.type1);
-        aux2= checkBonusType(rivalPokemon.attack1.type, myPokemon.type2);
+        aux= await checkBonusType(rivalPokemon.attack1.type, myPokemon.type1);
+        if(myPokemon.type2 !== null && myPokemon.type2 !== "NONE" ){
+            aux2= await checkBonusType(rivalPokemon.attack1.type, myPokemon.type2);
+        }
+        else{
+            aux2=0;
+            }
+       
         console.log ('Atk3 aux1: ' + aux);
         console.log ('Atk3 aux2: ' + aux2);
         setRivalBonusAttack1(aux+ aux2);
         console.log (' RivalBonusAttack1: ' +  RivalBonusAttack1);
-        aux= checkBonusType(rivalPokemon.attack2.type, myPokemon.type1);
-        aux2= checkBonusType(rivalPokemon.attack2.type, myPokemon.type2);
+        aux= await checkBonusType(rivalPokemon.attack2.type, myPokemon.type1);
+        if(myPokemon.type2 !== null && myPokemon.type2 !== "NONE" ){
+        aux2= await checkBonusType(rivalPokemon.attack2.type, myPokemon.type2);
+         }
+        else{
+        aux2=0;
+        }
         console.log ('Atk4 aux1: ' + aux);
         console.log ('Atk4 aux2: ' + aux2);
         setRivalBonusAttack2(aux+ aux2);
         console.log (' RivalBonusAttack2: ' +  RivalBonusAttack2);
-        aux= checkBonusType(rivalPokemon.attack3.type, myPokemon.type1);
-        aux2= checkBonusType(rivalPokemon.attack3.type, myPokemon.type2);
+        aux= await checkBonusType(rivalPokemon.attack3.type, myPokemon.type1);
+        if(myPokemon.type2 !== null && myPokemon.type2 !== "NONE" ){
+        aux2= await checkBonusType(rivalPokemon.attack3.type, myPokemon.type2);
+        }
+        else{
+        aux2=0;
+        }
         console.log ('Atk6 aux1: ' + aux);
         console.log ('Atk6 aux2: ' + aux2);
         setRivalBonusAttack3(aux+ aux2);
@@ -215,7 +287,7 @@ const Stadium = ({player,rival}) => {
         setMyPokemonSelected('true'); 
     };
 
-    const handleSelectRivalPokemon = (pokemon) => {
+    const handleSelectRivalPokemon = async (pokemon) => {
         setRivalPokemon(pokemon);
         console.log(pokemon.name);
         setRivalStatus(pokemon.status);
@@ -225,7 +297,7 @@ const Stadium = ({player,rival}) => {
         setRivalPokemonType2_class(`type_${pokemon.type2}`);
         setRivalPkm_type_id1(`types_${pokemon.id}_1`);
         setRivalPkm_type_id2(`types_${pokemon.id}_2`);
-        calculateBonus(myPokemon,pokemon);
+        await calculateBonus(myPokemon,pokemon);
         setRivalPokemonSelected('true');
 
       
@@ -398,7 +470,7 @@ const Stadium = ({player,rival}) => {
                         <div className='MyPokemon_level'>Lv: {myPokemon.totalLevel}</div>
                         <div className="types_div"> 
                             <Types Type={myPokemon.type1}  Clase={MyPokemonType1_class} type_id={MyPkm_type_id1}/>
-                            { myPokemon.type2 !== null && <Types Type={myPokemon.type2}  Clase={MyPokemonType2_class} type_id={MyPkm_type_id2}/>}
+                            { (myPokemon.type2 !== null && myPokemon.type2 !== "NONE" ) && <Types Type={myPokemon.type2}  Clase={MyPokemonType2_class} type_id={MyPkm_type_id2}/>}
                         </div>
                        { myAttackSelected === 'false' && (<div className='MyPokemon_attacks' >
                             <div className='MyAttack1'  onClick={()=>handleSelectMyAttack (myPokemon.attack1, MyBonusAttack1)}> <Attack attack={myPokemon.attack1} bonus ={MyBonusAttack1}/> </div>
@@ -413,7 +485,7 @@ const Stadium = ({player,rival}) => {
                         <div className='RivalPokemon_level'>Lv: {rivalPokemon.totalLevel}</div>
                         <div className="types_div"> 
                             <Types Type={rivalPokemon.type1}  Clase={RivalPokemonType1_class} type_id={RivalPkm_type_id1}/>
-                            { rivalPokemon.type2 !== null && <Types Type={rivalPokemon.type2}  Clase={RivalPokemonType2_class} type_id={RivalPkm_type_id2}/>}
+                            { (rivalPokemon.type2 !== null && rivalPokemon.type2 !== "NONE" ) && <Types Type={rivalPokemon.type2}  Clase={RivalPokemonType2_class} type_id={RivalPkm_type_id2}/>}
                         </div>
                         { rivalAttackSelected === 'false' &&( <div className='RivalPokemon_attacks' >
                             <div className='RivalAttack1'  onClick={()=>handleSelectRivalAttack (rivalPokemon.attack1,RivalBonusAttack1)}><Attack attack={rivalPokemon.attack1} bonus ={RivalBonusAttack1}/></div>

@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import Types from './Types';
 import ModalAttach from './modals/ModalAttach';
 
-const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex ,state,status,attached, onDelete , currentPlayer , onIncreaseLevel, onEvolvePokemon,onAttach,onChangeState,onChangeStatus}) => {
+const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex ,state,status,attached, onDelete , currentPlayer , onIncreaseLevel, onEvolvePokemon,onAttach,attachTM,onChangeState,onChangeStatus}) => {
    
     const img_id = `img_${id}`;
     const level_id = `level_${id}`;
@@ -122,7 +122,7 @@ const Pokemon = ({  id,name,level,extra,nextLevel,evolution,type1,type2,pokedex 
             )}
             <div className="delete_pokemon" id={delete_id} onClick={handleDeletePokemon} > </div>
 
-            <ModalAttach show={showModalAttach} onClose={handleCloseModalAttach} currentPlayer={currentPlayer} pokemonId={id} onAttach={onAttach} />
+            <ModalAttach show={showModalAttach} onClose={handleCloseModalAttach} currentPlayer={currentPlayer} pokemonId={id} onAttach={onAttach} attachTM={attachTM}/>
         </div>
     )
 };

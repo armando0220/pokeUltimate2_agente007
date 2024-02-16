@@ -11,10 +11,12 @@ const ModalBattle = ({ show, onClose, game,playerBattle,LeaderBattle }) => {
     }
 
     const handlePlayerBattle = (idPlayer) => {
-        playerBattle(idPlayer)
+        playerBattle(idPlayer);
+        onClose();
     }
     const handleLeaderBattle = (idRival,IdPkm1,IdPkm2) => {
-        LeaderBattle(idRival,IdPkm1,IdPkm2)
+        LeaderBattle(idRival,IdPkm1,IdPkm2);
+        onClose();
     }
 
 

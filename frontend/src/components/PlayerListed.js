@@ -30,7 +30,7 @@ const PlayerListed = ({player, totalPLayers}) => {
             </div>
             <div className="AllPokemons"> 
                     {player.pokemons && player.pokemons.map((pokemon, index) => (
-                       <PokemonListed key = {player.name + pokemon.id} pokemon={pokemon} index={index} />
+                       <PokemonListed key = {player.name + pokemon.id} pokemon={pokemon}  />
                 ))}
             </div>
             <div className="CoinsAndTime">
