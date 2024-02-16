@@ -3,11 +3,13 @@ import Pokemon from './Pokemon';
 import AddPokemon from './AddPokemon';
 import ModalMonedas from './modals/ModalMonedas.js';
 import ModalTienda from './modals/ModalTienda.js';
+import ModalBattle from './modals/ModalBattle.js';
 
 
 
 
-const Player = ({ currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,onPrevTurn,onNextView,onPrevView, onAddPokemon,onEvolvePokemon, onDeletePokemon ,onUpdateCoins ,increaseLevel ,badgeWon,badgeLost, onAttach}) => {
+
+const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,onPrevTurn,onNextView,onPrevView, onAddPokemon,onEvolvePokemon, onDeletePokemon ,onUpdateCoins ,increaseLevel ,badgeWon,badgeLost, onAttach,onChangeState, onChangeStatus,wildBattle,playerBattle,LeaderBattle,attachTM}) => {
 
     const handleKeyDown = useCallback((event) => {
         switch(event.key) {
@@ -32,24 +34,42 @@ const Player = ({ currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,on
 
   
 
-
+    const [inputWildPokemon, setInputWildPokemon] = useState('');
+    const handleInputChange = (e) => {
+        setInputWildPokemon(e.target.value);
+      };
+      const handleButtonWildPokemon = () => {
+        wildBattle(inputWildPokemon);
+      };
+      
     const [showModalCoins, setShowModalCoins] = useState(false);
     const [showModalStore, setShowModalStore] = useState(false);
+    const [showModalBattle, setShowModalBattle] = useState(false);
+
 
     const handleOpenModalCoins = () => {
         setShowModalCoins(true);
     };
-
     const handleCloseModalCoins = () => {
         setShowModalCoins(false);
     };
     const handleOpenModalStore = () => {
         setShowModalStore(true);
     };
-
     const handleCloseModalStore = () => {
         setShowModalStore(false);
     };
+    const handleOpenModalBattle = () => {
+        setShowModalBattle(true);
+    };
+    const handleCloseModalBattle = () => {
+        setShowModalBattle(false);
+    };
+   
+
+   
+
+   
 
     const handleBadge = (num) => {
         const badgeNumber = `badge${num}`;
@@ -64,13 +84,20 @@ const Player = ({ currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,on
             badgeLost(currentPlayerView.id, num);
         }
     };
+
     
+
+   
+
+  
 
     return (
         <div className="CurrentPlayerView">
             <div className="Title_pokeApp">
+            
             <div className='Position_CurrentPlayer'> #{currentPlayerView.position} </div>
             <div className='Name_CurrentPlayer'> {currentPlayerView.name}</div>
+            <div className='Points_CurrentPlayer'> {currentPlayerView.points}pts</div>
            
                 
            
@@ -83,9 +110,10 @@ const Player = ({ currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,on
                 <div className={`${currentPlayerView.badge6 ? 'Bagde_win' : 'Badge'}`} id='Badge6' onClick={()=> handleBadge(6)}> </div>
                 <div className={`${currentPlayerView.badge7 ? 'Bagde_win' : 'Badge'}`} id='Badge7' onClick={()=> handleBadge(7)}> </div>
                 <div className={`${currentPlayerView.badge8 ? 'Bagde_win' : 'Badge'}`} id='Badge8' onClick={()=> handleBadge(8)}> </div>
+                <div className={`${currentPlayerView.badge9 ? 'Bagde_win' : 'Badge'}`} id='Elite' onClick={()=> handleBadge(9)}> </div>
+                <div className={`${currentPlayerView.badge10 ? 'Bagde_win' : 'Badge'}`} id='BadgeChampion' onClick={()=> handleBadge(10)}> </div>
             </div>
-            <div className='Money_CurrentPlayer'> ${currentPlayerView.coins}</div>
-            <button onClick={handleOpenModalCoins}>COINS</button>
+            <div className='Money_CurrentPlayer' onClick={handleOpenModalCoins}> ${currentPlayerView.coins}</div>
             </div>
 
           
@@ -105,11 +133,16 @@ const Player = ({ currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,on
                          type1={pokemon.type1}
                          type2={pokemon.type2}  
                          pokedex={pokemon.pokedex}
+                         status={pokemon.status}
+                         state={pokemon.state}
                          onDelete={onDeletePokemon}
                          currentPlayer={currentPlayerView} 
                          onIncreaseLevel={increaseLevel}
                          onEvolvePokemon={onEvolvePokemon} 
-                         onAttach={onAttach}/>
+                         onAttach={onAttach}
+                         attachTM={attachTM}
+                         onChangeState={onChangeState}
+                         onChangeStatus={onChangeStatus}/>
                        
                     ))}
             {currentPlayerView.pokemons.length < 6 && <AddPokemon onAdd={onAddPokemon} currentPlayer={currentPlayerView} />}
@@ -124,12 +157,13 @@ const Player = ({ currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,on
      
    
             <ModalMonedas show={showModalCoins} onClose={handleCloseModalCoins} currentPlayer={currentPlayerView} onUpdateCoins={onUpdateCoins}/>
-            
             <ModalTienda show={showModalStore} onClose={handleCloseModalStore} currentPlayer={currentPlayerView} onUpdateCoins={onUpdateCoins}/>
-           
+            <ModalBattle show={showModalBattle} onClose={handleCloseModalBattle} game={game} playerBattle={playerBattle} LeaderBattle={LeaderBattle}  />
+          
                         
 
         <div className='players_turns'>
+        <div className='PrevTurnButton' onClick={onPrevTurn} > <div className='prevTurnImage'> </div>Prev Turn</div>
             {AllPlayers.map((player) => (
              <div 
              className={currentPlayerTurn.id === player.id ? 'player_ON_turn' : 'player_turn_box'}
@@ -143,7 +177,14 @@ const Player = ({ currentPlayerTurn, currentPlayerView,AllPlayers, onNextTurn,on
             </div>
 
             <div className='Botom_PlayerView'> 
-            <button onClick={handleOpenModalStore}>Tienda</button>
+
+            <div className='WildPokemon_imput'>
+             <input type="text" value={inputWildPokemon} onChange={handleInputChange} />
+             <button onClick={handleButtonWildPokemon}>Wild Pokemon</button>
+            </div>
+
+            <button onClick={handleOpenModalBattle} > Battle </button>
+            <div onClick={handleOpenModalStore} className='Button-store'></div>
                 <div className='Time_CurrentPlayer'>
                     <h4> {currentPlayerView.hours}hrs</h4>
                     <h4> {currentPlayerView.minutes}min</h4>

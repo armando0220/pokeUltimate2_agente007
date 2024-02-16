@@ -17,6 +17,12 @@
   }
 
 .isMyturn{
+    background-image: url("../images/Poke_Ball.png");
+    width: 3vw;
+    height: 5vh;
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
  
 
   }
@@ -129,5 +135,17 @@
     background-repeat: no-repeat;
     height: 4vh;
     width: 2vw;}
+    #badge9Won{
+        background-image: url("../images/badges/elite.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        height: 4vh;
+        width: 2vw;}
+        #badge10Won{
+            background-image: url("../images/badges/campion.png");
+            background-size: contain;
+            background-repeat: no-repeat;
+            height: 4vh;
+            width: 2vw;}
 
   

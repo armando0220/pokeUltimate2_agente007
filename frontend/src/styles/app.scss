@@ -46,7 +46,7 @@
 .DARK{
     color: #5A5366;
 }
-.STEAL{
+.STEEL{
     color: #5A8EA1;
 }
 .FAIRY{
@@ -69,6 +69,13 @@
 @import "./pokemonListed";
 @import "./AllPlayers";
 @import "./modalMonedas";
+@import "./_modalAttachItem";
+@import "./modalStore";
+//@import "./modalStadium";
+//@import "./modalStadium2";
+@import "./attacks";
+@import "./stadium";
+@import "./modalBattle";
 
 
 

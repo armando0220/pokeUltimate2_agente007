@@ -22,6 +22,18 @@
     margin-bottom: 0rem;
 }
 
+.img_pokemon_dead{
+    height: 25vh;
+    width:10vw;
+    background-size: contain;
+    background-repeat: no-repeat;   
+    background-position: center center;
+    margin-top: 0rem;
+    margin-bottom: 0rem;
+    filter: brightness(20%);
+
+}
+
 
 
 .name_pokemon{
@@ -29,7 +41,7 @@
     font-size: 2rem;
     font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     margin-top: 1rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
 }
 .type_pokemon{
     color: rgb(162, 112, 216);
@@ -81,10 +93,11 @@ transform: scale(1.5);
 }
 
 .attath_button{
-    color: white;
-    margin-top: 1rem;
-    border-color: aliceblue;
+    color: palevioletred;
+    margin-top: 3rem;
+    border-color:palevioletred;
     border-style: solid;
+    padding: .5rem;
 }
 
 .attath_button:hover{
@@ -92,7 +105,7 @@ transform: scale(1.5);
 }
 
 .attached-item{
-    margin-top: 1rem;
+    margin-top: 2rem;
     width: 3vw;
     height: 6vh;
     background-size: contain;
@@ -121,6 +134,44 @@ transform: scale(1.5);
     
 }
 
+.status_pokemon{
+    color: beige;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    width: 5vw;
+    height: 4vh;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.status_pokemon:hover{
+    cursor: pointer;
+    transform: scale(1.5);
+}
+.Asleep{
+ background-image: url("../images/status/sleep.png");
+}
+.Burned{
+    background-image: url("../images/status/burned.png");
+   }
+.Paralized{
+    background-image: url("../images/status/paralized.png");
+}
+.Frozen{
+    background-image: url("../images/status/frozen.png");
+}
+.Poisoned{
+    background-image: url("../images/status/poisoned.png");
+}
+.Confused{
+    background-image: url("../images/status/confused.png");
+}
+.Normal{
+    background-image: url("../images/status/statusOk.png");
+}
 
 
 

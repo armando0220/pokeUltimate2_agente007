@@ -1,5 +1,5 @@
 class Pokemons {
-    constructor(id,pokedex,name,type1,type2,level,attack1,attack2,nextLevel,evolution,mega) {
+    constructor(id,pokedex,name,type1,type2,level,attack1,attack2,attack3,nextLevel,evolution,mega) {
         this.id = id;
         this.pokedex = pokedex;
         this.name = name;
@@ -8,12 +8,13 @@ class Pokemons {
         this.level = level;
         this.attack1 = attack1;
         this.attack2 = attack2;
-        this.attack3 = {};
+        this.attack3 = attack3;
         this.extra = 0;
         this.nextLevel = nextLevel;
         this.totalLevel = level;
         this.attach = "None";
-        this.state = "Normal";
+        this.status = "Normal";
+        this.state = "Alive";
         this.evolution = evolution;
         this.mega= mega;
     }
@@ -28,7 +29,15 @@ class Pokemons {
         this.attack3 = attack3;
     }
     addAttach(itemAttached) {
+        this.attack3.name = "NONE";
+        this.attack3.id = "000";
         this.attach = itemAttached;
+    }
+
+    addTM(TM) {
+        this.attack3 = TM;
+        this.attach = "MT"
+        console.log("TM attached");
     }
     addExtra(){
         if(this.extra > 5){
@@ -40,10 +49,19 @@ class Pokemons {
             this.totalLevel = this.level +this.extra;
         }
     }
-    changeState(state){
-        this.state = state;
+    setStatus(status){
+        this.status = status;
     }
-
+    setState(){
+        if(this.state === "Alive"){
+            this.state = "Dead";
+        }
+        else{
+            this.state = "Alive";
+            this.status = "Normal" ;
+        }
+    }
+   
     
 
 

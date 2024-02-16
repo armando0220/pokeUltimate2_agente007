@@ -2,6 +2,7 @@
 import React, { useState ,useEffect} from 'react';
 import Game from './components/Game.js';
 import Player from './components/Player.js';
+import Stadium from './components/Stadium.js';
 import AllPlayers from './components/AllPlayers.js';
 import { io } from 'socket.io-client';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
@@ -57,6 +58,8 @@ function App() {
           },
       });
       const data = await response.json();
+      console.log(data);
+      
   } catch (error) {
       console.error('Error al iniciar el juego:', error);
   }
@@ -66,6 +69,26 @@ function App() {
   const nextTurn = async () => {
     try {
         const response = await fetch(`${SERVER_IP}/next-turn`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error en la respuesta del servidor: ${response.status}`);
+        }
+
+        // Procesar la respuesta si es necesario
+    } catch (error) {
+        console.error('Error al avanzar al siguiente jugador:', error);
+    }
+};
+
+
+const startBattle = async () => {
+    try {
+        const response = await fetch(`${SERVER_IP}/start-battle`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -252,6 +275,50 @@ const increaseLevel = async (playerId ,pokemonId) => {
     }
 };
 
+const changeState = async (playerId ,pokemonId) => {
+    try {
+        const response = await fetch(`${SERVER_IP}/change-state`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ playerId, pokemonId}),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar monedas:', error);
+    }
+};
+
+const changeStatus = async (playerId ,pokemonId,status) => {
+    try {
+        const response = await fetch(`${SERVER_IP}/change-status`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ playerId, pokemonId,status}),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar monedas:', error);
+    }
+};
+
 
 const attachItem = async (playerId ,pokemonId,itemAttached) => {
     try {
@@ -261,6 +328,28 @@ const attachItem = async (playerId ,pokemonId,itemAttached) => {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({ playerId, pokemonId,itemAttached}),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error al agregar item:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar item:', error);
+    }
+};
+
+const attachTM = async (playerId ,pokemonId,tmType,tmLevel) => {
+    try {
+        const response = await fetch(`${SERVER_IP}/attach-TM`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ playerId, pokemonId,tmType,tmLevel}),
         });
 
         if (response.ok) {
@@ -319,6 +408,78 @@ const badgeLost = async (playerId ,numBadge) => {
     }
 };
 
+const wildBattle = async (pokemonId) => {
+    try {
+        console.log(pokemonId);
+        const response = await fetch(`${SERVER_IP}/wild-battle`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({pokemonId }),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar Pokémon:', error);
+    }
+};
+
+const playerBattle = async (playerId) => {
+    try {
+        const response = await fetch(`${SERVER_IP}/player-battle`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({playerId }),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+      
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar Pokémon:', error);
+    }
+};
+
+const LeaderBattle = async (LeaderID,pokemonId1,pokemonId2) => {
+    try {
+        console.log("Leafer battle request");
+        const response = await fetch(`${SERVER_IP}/leader-battle`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({LeaderID,pokemonId1,pokemonId2 }),
+        });
+
+        if (response.ok) {
+            const updatedPlayer = await response.json();
+            console.log(updatedPlayer);
+            // Actualiza el estado del juego con el jugador actualizado
+        } else {
+            console.error('Error en la respuesta del servidor:', response.status);
+        }
+    } catch (error) {
+        console.error('Error al agregar Pokémon:', error);
+    }
+};
+
+
+
+
 
 
 
@@ -328,8 +489,10 @@ return (
         <Routes>
             <Route path="/" element={<Game onStartGame={startGame} isGameStarted={isGameStarted} onContinueGame={continueGame}/>} />
             <Route path="/game" element={<Player currentPlayerTurn={game.players[game.currentTurn]} currentPlayerView={game.players[game.currentView]} AllPlayers={game.players}onNextTurn={nextTurn} onPrevTurn={prevTurn} onNextView={nextView} onPrevView={prevView} onAddPokemon={addPokemonToPlayer} onEvolvePokemon={evolvePokemon} onDeletePokemon={removePokemonToPlayer} onUpdateCoins={updateCoins} increaseLevel={increaseLevel} badgeWon={badgeWon} badgeLost={badgeLost}
-            onAttach={attachItem}/>} />
+            onAttach={attachItem} game={game} onStartBattle={startBattle} onChangeState={changeState} onChangeStatus={changeStatus} wildBattle={wildBattle} playerBattle={playerBattle} LeaderBattle={LeaderBattle} attachTM={attachTM}/>} />
             <Route path="/players" element={<AllPlayers />} />
+            <Route path="/battle" element={ <Stadium game={game} player={game.players[game.currentTurn]} rival={game.CurrentRival} />} />
+   
         </Routes>
     </Router>
 );
