@@ -12,9 +12,9 @@ import { init as initSocketIo } from './socketIo.js';
 //IP TACHO
 //const SERVER_IP = 'http://192.168.68.115:3000';
 //Mudblood
-const SERVER_IP = 'http://192.168.1.146:3000';
+//const SERVER_IP = 'http://192.168.1.146:3000';
 //Tachomodem
-//const SERVER_IP = 'http://192.168.0.2:3000';
+const SERVER_IP = 'http://192.168.0.3:3000';
 
 
 
