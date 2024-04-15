@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Types from "./Types";
 import Attack from "./Attacks";
+import PokemonBattleListed from "./PokemonBattleListed";
 
 const Stadium = ({player,rival}) => {
     
@@ -438,12 +439,11 @@ const Stadium = ({player,rival}) => {
         <div className="Stadium"  >
             {player && myPokemonSelected === 'false'  && (
             <div className="player-stadium-main">
-                <div>{player.name}</div>
+                <div className="player-name">{player.name}</div>
                 <div className="player_team">
                 {player.pokemons.map((pokemon) => (
-                <button key={pokemon.id} onClick={() => handleSelectMyPokemon(pokemon)}>
-                {pokemon.name}
-                </button>
+                    <PokemonBattleListed key = {player.name + pokemon.id} pokemon={pokemon}  SelectPokemon={handleSelectMyPokemon}/>
+
                  ))}
                 </div>
             </div>
@@ -451,12 +451,10 @@ const Stadium = ({player,rival}) => {
 
             {rival && rivalPokemonSelected === 'false'  && (
             <div  className="rival-stadium-main">
-                <div>{rival.name}</div>
+                <div className="rival-name">{rival.name}</div>
                 <div  className="rival_team">
                 {rival.pokemons.map((pokemon) => (
-                <button key={pokemon.id} onClick={() => handleSelectRivalPokemon(pokemon)}>
-                {pokemon.name}
-                </button>
+                 <PokemonBattleListed key = {rival.name + rival.id} pokemon={pokemon}  SelectPokemon={handleSelectRivalPokemon}/>
                  ))}
                 </div>
             </div>

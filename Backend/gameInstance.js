@@ -12,10 +12,12 @@ let game = new Game("xxx1");
 
 export const initializeGame = () =>{
     const players = [
-        new Player("P1","Mila", 1), 
-        new Player("P2","Kennys", 2),
-        new Player("P3","Mandito", 3),
-        new Player("P4","Kampis", 4),
+        new Player("P1","Doc", 1), 
+        new Player("P2","Mila", 2),
+        new Player("P3","Kennys", 3),
+        new Player("P4","Krampis", 4),
+       
+        
 
     ];
 
@@ -32,6 +34,8 @@ export const initializeGame = () =>{
     new Rival("Gym7","Blaine"),
     new Rival("Gym8","Giovani"),
     new Rival("Rival","Wild Pokemon"),
+    new Rival("Gary","Gary"),
+    new Rival("Rocket","Team Rocket"),
     new Rival("Elite1","Agatha"),
     new Rival("Elite2","Bruno"),
     new Rival("Elite3","Lorelei"),

@@ -6,6 +6,7 @@
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
+    justify-content: flex-end;
   
 }
 
@@ -14,17 +15,41 @@
     flex-direction: column;
     width: 50%;
     align-items: center;
-    justify-content: center;
+   margin-top: 25vh;
 }
+
+
 
 .player_team,.rival_team{
  
     margin-top: 2rem;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: 2rem;  
+    width: 80%;
+    align-items: center;
+    justify-content: center;
 }
-
+.player-name{
+    font-size: 3rem;
+    color: rgb(201, 183, 22);
+    margin-bottom: 2rem;
+}
+.rival-name{
+    font-size: 3rem;
+    color: rgb(30, 31, 31);
+    margin-bottom: 2rem;
+}
+.PokemonBattleListed{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.PokemonBattleListed:hover{
+    cursor: pointer;
+    transform: scale(1.5);
+    
+}
 .attack-select-main{
     width: 100vw;
     height: 100vh;
