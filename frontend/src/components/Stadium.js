@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Types from "./Types";
 import Attack from "./Attacks";
 import PokemonBattleListed from "./PokemonBattleListed";
+import socket from "../socket";
 
 const Stadium = ({player,rival}) => {
     
@@ -434,6 +435,50 @@ const Stadium = ({player,rival}) => {
     const EndBattle = () => {
       console.log('EndBattle');
     };
+
+    useEffect(() => {
+        const battleState = {
+            myPokemonSelected,
+            rivalPokemonSelected,
+            myAttackSelected,
+            rivalAttackSelected,
+            myPlayerName: player?.name,
+            rivalName: rival?.name,
+            myPokemonName: myPokemon?.name,
+            myPokemonPokedex: myPokemon?.pokedex,
+            myPokemonLevel: myPokemon?.totalLevel,
+            myPokemonType1: myPokemon?.type1,
+            myPokemonType2: myPokemon?.type2,
+            rivalPokemonName: rivalPokemon?.name,
+            rivalPokemonPokedex: rivalPokemon?.pokedex,
+            rivalPokemonLevel: rivalPokemon?.totalLevel,
+            rivalPokemonType1: rivalPokemon?.type1,
+            rivalPokemonType2: rivalPokemon?.type2,
+            myAttackName: myAttack?.name,
+            myAttackPower,
+            myBonusFinal,
+            rivalAttackName: rivalAttack?.name,
+            rivalAttackPower,
+            rivalBonusFinal,
+            myDice,
+            myTotal,
+            rivalDice,
+            rivalTotal,
+            myStatus,
+            rivalStatus,
+        };
+        socket.emit('emitBattleState', battleState);
+    }, [
+        myPokemonSelected, rivalPokemonSelected,
+        myAttackSelected, rivalAttackSelected,
+        myDice, rivalDice,
+        myTotal, rivalTotal,
+        myStatus, rivalStatus,
+        myPokemon, rivalPokemon,
+        myAttack, rivalAttack,
+        myAttackPower, rivalAttackPower,
+        myBonusFinal, rivalBonusFinal,
+    ]);
 
     return (
         <div className="Stadium"  >

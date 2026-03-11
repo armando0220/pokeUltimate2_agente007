@@ -47,11 +47,13 @@ app.use(gameRouter);
 io.on('connection', (socket) => {
     console.log('Un usuario se ha conectado');
 
+    socket.on('emitBattleState', (battleState) => {
+        io.emit('battleStateUpdated', battleState);
+    });
+
     socket.on('disconnect', () => {
         console.log('Un usuario se ha desconectado');
     });
-
-    // Otros manejadores de eventos...
 });
 
 

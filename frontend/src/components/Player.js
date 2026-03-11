@@ -4,6 +4,7 @@ import AddPokemon from './AddPokemon';
 import ModalMonedas from './modals/ModalMonedas.js';
 import ModalTienda from './modals/ModalTienda.js';
 import ModalBattle from './modals/ModalBattle.js';
+import MirrorView from './MirrorView.js';
 
 
 
@@ -45,6 +46,7 @@ const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextT
     const [showModalCoins, setShowModalCoins] = useState(false);
     const [showModalStore, setShowModalStore] = useState(false);
     const [showModalBattle, setShowModalBattle] = useState(false);
+    const [showMirrorView, setShowMirrorView] = useState(false);
 
 
     const handleOpenModalCoins = () => {
@@ -156,6 +158,7 @@ const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextT
 
      
    
+            {showMirrorView && <MirrorView onClose={() => setShowMirrorView(false)} />}
             <ModalMonedas show={showModalCoins} onClose={handleCloseModalCoins} currentPlayer={currentPlayerView} onUpdateCoins={onUpdateCoins}/>
             <ModalTienda show={showModalStore} onClose={handleCloseModalStore} currentPlayer={currentPlayerView} onUpdateCoins={onUpdateCoins}/>
             <ModalBattle show={showModalBattle} onClose={handleCloseModalBattle} game={game} playerBattle={playerBattle} LeaderBattle={LeaderBattle}  />
@@ -184,6 +187,7 @@ const Player = ({ game, currentPlayerTurn, currentPlayerView,AllPlayers, onNextT
             </div>
 
             <button onClick={handleOpenModalBattle} > Battle </button>
+            <button className='mirror-mode-btn' onClick={() => setShowMirrorView(true)}>Modo Espejo</button>
             <div onClick={handleOpenModalStore} className='Button-store'></div>
                 <div className='Time_CurrentPlayer'>
                     <h4> {currentPlayerView.hours}hrs</h4>

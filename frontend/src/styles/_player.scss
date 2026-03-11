@@ -3,3 +3,19 @@
     width: 30%;
 }
 
+.mirror-mode-btn {
+    background-color: #5269AC;
+    color: aliceblue;
+    border: none;
+    border-radius: 20px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+    &:hover {
+        transform: scale(1.08);
+        background-color: darken(#5269AC, 10%);
+    }
+}
+

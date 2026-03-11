@@ -1,0 +1,300 @@
+.mirror-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    background-image: url("../images/pokeStadium.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+}
+
+.mirror-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 2rem;
+    background-color: rgba(10, 5, 20, 0.75);
+    border-bottom: 2px solid rgba(238, 41, 185, 0.6);
+}
+
+.mirror-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ee29b9;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.mirror-names {
+    font-size: 1.2rem;
+    color: #f3d23b;
+    font-weight: bold;
+}
+
+.mirror-close-btn {
+    background-color: #ee4141;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    &:hover {
+        transform: scale(1.2);
+        background-color: darken(#ee4141, 10%);
+    }
+}
+
+.mirror-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+// No battle state
+.mirror-no-battle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.mirror-no-battle-text {
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    background-color: rgba(10, 5, 20, 0.7);
+    padding: 1.5rem 3rem;
+    border-radius: 12px;
+    border: 2px solid rgba(238, 41, 185, 0.4);
+}
+
+// Selecting phase
+.mirror-selecting {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.mirror-selecting-text {
+    font-size: 1.8rem;
+    color: #f3d23b;
+    background-color: rgba(10, 5, 20, 0.7);
+    padding: 1rem 2rem;
+    border-radius: 10px;
+}
+
+.mirror-player-names {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    font-size: 2rem;
+    font-weight: bold;
+    background-color: rgba(10, 5, 20, 0.7);
+    padding: 1rem 2rem;
+    border-radius: 10px;
+}
+
+.mirror-my-name {
+    color: #c9b716;
+}
+
+.mirror-vs {
+    color: #ee29b9;
+    font-size: 1.5rem;
+}
+
+.mirror-rival-name {
+    color: #ffffff;
+}
+
+// Attack select phase
+.mirror-attack-select {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.mirror-pokemon-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 45%;
+}
+
+.mirror-types {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.mirror-selecting-attack {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    background-color: rgba(10, 5, 20, 0.6);
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+}
+
+// Battle phase
+.mirror-battle-phase {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.mirror-side {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.mirror-my-side {
+    left: 5%;
+}
+
+.mirror-rival-side {
+    right: 5%;
+}
+
+.mirror-pokemon-img {
+    width: 13vw;
+    height: 25vh;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.mirror-pokemon-img-battle {
+    width: 10vw;
+    height: 20vh;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.mirror-pokemon-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #1e1f1f;
+    background-color: rgba(255, 255, 255, 0.6);
+    padding: 0.2rem 0.8rem;
+    border-radius: 6px;
+}
+
+.mirror-pokemon-level {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #1e1f1f;
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 0.1rem 0.6rem;
+    border-radius: 6px;
+}
+
+.mirror-attack-name {
+    font-size: 1rem;
+    color: aliceblue;
+    background-color: rgba(10, 5, 20, 0.7);
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    margin-top: 0.5rem;
+}
+
+.mirror-total-label {
+    display: flex;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    background-color: rgba(16, 11, 22, 0.62);
+    color: aliceblue;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    align-items: center;
+}
+
+.mirror-total-row {
+    display: flex;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+    background-color: rgba(217, 203, 231, 0.622);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    align-items: center;
+}
+
+.mirror-dice-value {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    background-color: rgba(10, 5, 20, 0.5);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+}
+
+.mirror-total-final {
+    position: absolute;
+    width: 10vw;
+    height: 13vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4.5rem;
+    color: rgb(251, 94, 80);
+    top: 43%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    pointer-events: none;
+}
+
+.mirror-my-total-final {
+    left: 33%;
+}
+
+.mirror-rival-total-final {
+    right: 33%;
+}
+
+.mirror-status-row {
+    position: absolute;
+    display: flex;
+    width: 40vw;
+    align-items: center;
+    justify-content: space-evenly;
+    top: 5%;
+}
+
+.mirror-my-status-row {
+    left: 5vw;
+}
+
+.mirror-rival-status-row {
+    right: 5vw;
+    transform: rotateY(180deg);
+}
+
+.mirror-status_battle {
+    width: 5vw;
+    height: 7vh;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    filter: brightness(20%);
+    &.statusActive {
+        filter: none;
+    }
+}

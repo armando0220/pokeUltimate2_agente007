@@ -4,7 +4,7 @@ import Game from './components/Game.js';
 import Player from './components/Player.js';
 import Stadium from './components/Stadium.js';
 import AllPlayers from './components/AllPlayers.js';
-import { io } from 'socket.io-client';
+import socket from './socket.js';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import "./styles/app.scss";
 
@@ -16,19 +16,13 @@ function App() {
   const [isGameStarted, setIsGameStarted] = useState(false);
 
   useEffect(() => {
-    // Establecer la conexión con el servidor de Socket.io
-    const socket = io(SERVER_IP);
-
-    // Escuchar el evento 'gameUpdated'
     socket.on('gameUpdated', (updatedGameData) => {
         setGame(updatedGameData);
-        setIsGameStarted(true); // Asumiendo que quieres empezar el juego cuando recibes datos
+        setIsGameStarted(true);
     });
 
-    // Limpieza al desmontar el componente
     return () => {
         socket.off('gameUpdated');
-        socket.disconnect();
     };
 }, []);
 
