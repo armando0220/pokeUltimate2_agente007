@@ -35,11 +35,20 @@ def pdf_a_markdown(ruta_pdf: str) -> str:
 
 def extraer_transacciones(texto_md: str, nombre_archivo: str) -> list[dict]:
     import anthropic
-    print("🤖 Extrayendo transacciones con IA...")
     cliente = anthropic.Anthropic()
-    prompt = f"""Eres un experto en análisis de estados de cuenta bancarios mexicanos (BBVA y similares).
-Se te proporciona el contenido de un estado de cuenta en formato markdown.
+
+    TAMANO_BLOQUE = 80000
+    bloques = [texto_md[i:i+TAMANO_BLOQUE] for i in range(0, len(texto_md), TAMANO_BLOQUE)]
+    total_bloques = len(bloques)
+    print(f"🤖 Extrayendo transacciones con IA ({total_bloques} bloque(s) de texto)...")
+
+    todas = []
+    for idx, bloque in enumerate(bloques, 1):
+        print(f"   → Procesando bloque {idx}/{total_bloques}...")
+        prompt = f"""Eres un experto en análisis de estados de cuenta bancarios mexicanos (BBVA y similares).
+Se te proporciona un fragmento de un estado de cuenta en formato markdown.
 Extrae TODAS las transacciones individuales y devuelve ÚNICAMENTE un JSON válido, sin texto adicional.
+Si no hay transacciones en este fragmento, devuelve un arreglo vacío: []
 
 Formato requerido:
 [
@@ -61,22 +70,23 @@ Reglas:
 - Ignora líneas de saldo, totales o encabezados
 - Si el año no aparece, inferirlo del período del estado de cuenta
 
-Estado de cuenta:
-{texto_md[:15000]}
+Fragmento del estado de cuenta:
+{bloque}
 """
-    respuesta = cliente.messages.create(
-        model="claude-sonnet-4-20250514",
-        max_tokens=8000,
-        messages=[{"role": "user", "content": prompt}]
-    )
-    raw = respuesta.content[0].text.strip()
-    # Limpiar posibles bloques de código
-    raw = re.sub(r"^```json\s*", "", raw)
-    raw = re.sub(r"^```\s*", "", raw)
-    raw = re.sub(r"\s*```$", "", raw)
-    transacciones = json.loads(raw)
-    print(f"✅ {len(transacciones)} transacciones extraídas\n")
-    return transacciones
+        respuesta = cliente.messages.create(
+            model="claude-sonnet-4-5",
+            max_tokens=16000,
+            messages=[{"role": "user", "content": prompt}]
+        )
+        raw = respuesta.content[0].text.strip()
+        raw = re.sub(r"^```json\s*", "", raw)
+        raw = re.sub(r"^```\s*", "", raw)
+        raw = re.sub(r"\s*```$", "", raw)
+        parcial = json.loads(raw)
+        todas.extend(parcial)
+
+    print(f"✅ {len(todas)} transacciones extraídas en total\n")
+    return todas
 
 
 def subir_a_notion(transacciones: list[dict], nombre_archivo: str):
